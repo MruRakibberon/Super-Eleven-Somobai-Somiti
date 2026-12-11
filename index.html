@@ -1,1 +1,3196 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সুপার ইলেভেন সমবায় সমিতি - MIS ও AIS</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #cbd5e1;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --warning: #d97706;
+            --radius: 12px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Bengali', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+        .hidden { display: none !important; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 12px; }
 
+        /* Login Screen */
+        #login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+            padding: 16px;
+        }
+        .login-card {
+            background: var(--card);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25);
+        }
+        .logo-badge {
+            width: 56px; height: 56px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; font-weight: 700;
+            margin: 0 auto 12px;
+        }
+
+        /* Header & Nav */
+        header {
+            background: #0f172a;
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .header-top {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-icon {
+            width: 38px; height: 38px;
+            background: #14b8a6; color: #0f172a;
+            border-radius: 10px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand h1 { font-size: 17px; font-weight: 700; }
+        .brand-meta { font-size: 12px; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-open { background: #065f46; color: #6ee7b7; }
+        .badge-closed { background: #991b1b; color: #fecaca; }
+        .badge-active { background: var(--success-bg); color: var(--success); }
+        .badge-cancelled { background: var(--danger-bg); color: var(--danger); }
+        .badge-info { background: #e0f2fe; color: #0369a1; }
+
+        .nav-bar {
+            background: #1e293b;
+            border-top: 1px solid #334155;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .nav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 6px 12px;
+            display: flex;
+            gap: 6px;
+        }
+        .nav-tab {
+            background: transparent;
+            color: #cbd5e1;
+            border: none;
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .nav-tab:hover { background: #334155; color: #fff; }
+        .nav-tab.active { background: var(--primary); color: #fff; }
+
+        /* Buttons & Inputs */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: opacity 0.15s;
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-dark { background: #1e293b; color: #fff; }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-warning { background: #f59e0b; color: #0f172a; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+        input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="url"], select {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: inherit;
+            background: #fff;
+            color: var(--text);
+        }
+        input:focus, select:focus { outline: 2px solid #14b8a6; border-color: var(--primary); }
+        input[readonly] { background: #f8fafc; font-weight: 700; color: var(--primary-dark); }
+
+        /* Cards & Grids */
+        .card {
+            background: var(--card);
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .card-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
+        .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+
+        .stat-box {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            padding: 14px;
+        }
+        .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+        .stat-val { font-size: 21px; font-weight: 800; margin-top: 4px; }
+
+        /* Tables */
+        .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+        th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+        th { background: #f8fafc; font-weight: 700; color: #334155; white-space: nowrap; }
+        tr:last-child td { border-bottom: none; }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .mono { font-family: Consolas, Monaco, monospace; }
+
+        /* Alerts & Toasts */
+        .banner-closed {
+            background: #fef3c7; color: #92400e;
+            padding: 8px 16px; text-align: center;
+            font-size: 13px; font-weight: 600;
+            border-bottom: 1px solid #fcd34d;
+        }
+        #toast-box {
+            position: fixed; bottom: 16px; right: 16px; z-index: 99;
+            max-width: 360px; width: calc(100% - 32px);
+        }
+        .toast {
+            background: #0f172a; color: #fff;
+            border-left: 4px solid #14b8a6;
+            padding: 12px 14px; border-radius: 10px;
+            margin-top: 8px; box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+            font-size: 13px;
+        }
+        .toast.error { border-left-color: #ef4444; background: #7f1d1d; }
+        .toast.warning { border-left-color: #f59e0b; background: #78350f; }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(15,23,42,0.65);
+            display: flex; align-items: center; justify-content: center;
+            padding: 16px; z-index: 60;
+        }
+        .modal-card {
+            background: #fff; border-radius: 14px;
+            width: 100%; max-width: 460px; padding: 20px;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.25);
+        }
+
+        .checkbox-row {
+            display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+            background: #f0fdfa; border: 1px solid #99f6e4;
+            padding: 10px 12px; border-radius: 10px; margin-bottom: 12px;
+        }
+        .checkbox-label {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 13px; font-weight: 600; color: #0f172a; cursor: pointer; margin: 0;
+        }
+        .checkbox-label input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+        @media print {
+            .no-print, header, #toast-box { display: none !important; }
+            body { background: #fff; }
+            .card { border: none; box-shadow: none; padding: 0; }
+            th, td { border: 1px solid #475569 !important; font-size: 11px; padding: 5px; }
+            .print-header { display: block !important; text-align: center; margin-bottom: 14px; border-bottom: 2px solid #000; padding-bottom: 8px; }
+        }
+        .print-header { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen">
+        <div class="login-card">
+            <div class="logo-badge">১১</div>
+            <h2 id="login-title" style="text-align:center; font-size:20px; margin-bottom:4px;">সুপার ইলেভেন সমবায় সমিতি</h2>
+            <p style="text-align:center; font-size:12px; color:#64748b; margin-bottom:20px;">MIS ও AIS ম্যানেজমেন্ট সফটওয়্যার (সম্পূর্ণ অফলাইন)</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-user">ইউজারনেম</label>
+                    <input type="text" id="login-user" value="admin" required placeholder="ইউজারনেম লিখুন">
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">পাসওয়ার্ড</label>
+                    <input type="password" id="login-pass" value="1234" required placeholder="পাসওয়ার্ড লিখুন">
+                </div>
+                <p id="login-err" class="hidden" style="color:#dc2626; font-size:12px; margin-bottom:10px; font-weight:600;"></p>
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:11px;">লগইন করুন</button>
+            </form>
+            <p style="text-align:center; font-size:12px; color:#64748b; margin-top:16px; border-top:1px solid #f1f5f9; padding-top:12px;">
+                ডিফল্ট লগইন: ইউজার <strong>admin</strong> | পাসওয়ার্ড <strong>1234</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="app-main" class="hidden">
+        <header class="no-print">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-icon">১১</div>
+                    <div>
+                        <h1 id="hdr-somiti-name">সুপার ইলেভেন সমবায় সমিতি</h1>
+                        <div class="brand-meta">
+                            <span>তারিখ: <input type="date" id="hdr-date-picker" style="width:auto; padding:2px 6px; font-size:12px; border-radius:6px;"></span>
+                            <span id="hdr-day-badge" class="badge badge-open">দিন খোলা (OPEN)</span>
+                            <button type="button" id="btn-close-month" class="btn btn-dark btn-sm" style="padding:2px 8px; font-size:11px;">মাস ক্লোজ</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <button type="button" id="btn-toggle-day" class="btn btn-warning btn-sm">দিন ক্লোজ করুন</button>
+                    <button type="button" id="btn-print" class="btn btn-outline btn-sm">প্রিন্ট (A4)</button>
+                    <button type="button" id="btn-logout" class="btn btn-danger btn-sm">লগআউট</button>
+                </div>
+            </div>
+            <div id="day-closed-notice" class="banner-closed hidden">
+                নির্বাচিত তারিখ বা মাস ক্লোজ (CLOSED) করা আছে। সংশোধন বা ডিলেট/Undo করতে হলে সেই নির্দিষ্ট তারিখে গিয়ে লক খুলে সংশোধন করুন।
+            </div>
+            <nav class="nav-bar">
+                <div class="nav-inner">
+                    <button type="button" class="nav-tab active" data-tab="dashboard">ড্যাশবোর্ড</button>
+                    <button type="button" class="nav-tab" data-tab="mis">MIS (কর্মী, কেন্দ্র ও সদস্য)</button>
+                    <button type="button" class="nav-tab" data-tab="savings-loan">সঞ্চয় ও ঋণ</button>
+                    <button type="button" class="nav-tab" data-tab="collection-schedule">সঞ্চয় ও ঋণ আদায় সূচি</button>
+                    <button type="button" class="nav-tab" data-tab="member-ledger">সদস্য সাবসিডি লেজার</button>
+                    <button type="button" class="nav-tab" data-tab="cashbook">ক্যাশবুক ও আয়-ব্যয়</button>
+                    <button type="button" class="nav-tab" data-tab="ledger">খাতভিত্তিক লেজার বুক</button>
+                    <button type="button" class="nav-tab" data-tab="registers">রেজিস্টারসমূহ</button>
+                    <button type="button" class="nav-tab" data-tab="undo-bin">ডিলেট ও Undo হিস্ট্রি</button>
+                    <button type="button" class="nav-tab" data-tab="settings">সেটিংস ও ব্যাকআপ</button>
+                </div>
+            </nav>
+        </header>
+
+        <div id="toast-box" class="no-print"></div>
+
+        <main class="container">
+            <div class="print-header">
+                <h2 id="print-title-somiti">সুপার ইলেভেন সমবায় সমিতি</h2>
+                <p id="print-sub-info" style="font-size:12px;"></p>
+            </div>
+
+            <!-- TAB 1: DASHBOARD -->
+            <section id="tab-dashboard" class="tab-section">
+                <div class="grid-4">
+                    <div class="stat-box">
+                        <div class="stat-label">হাতে নগদ (Cash in Hand)</div>
+                        <div class="stat-val mono" style="color:#0f766e;" id="dash-cash">৳0.00</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">মোট সঞ্চয় স্থিতি</div>
+                        <div class="stat-val mono" style="color:#1d4ed8;" id="dash-savings">৳0.00</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">চলমান ঋণ স্থিতি</div>
+                        <div class="stat-val mono" style="color:#b45309;" id="dash-loans">৳0.00</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">নিট আয় (সুদ+ফি-ব্যয়)</div>
+                        <div class="stat-val mono" style="color:#15803d;" id="dash-net-income">৳0.00</div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">সমিতির সারসংক্ষেপ</div>
+                        <div class="table-wrap">
+                            <table>
+                                <tbody>
+                                    <tr><td>মোট কর্মী / কেন্দ্র পরিচালনাকারী</td><td class="text-right" style="font-weight:700;" id="sum-workers">0 জন</td></tr>
+                                    <tr><td>মোট কেন্দ্র সংখ্যা</td><td class="text-right" style="font-weight:700;" id="sum-centers">0 টি</td></tr>
+                                    <tr><td>সক্রিয় সদস্য সংখ্যা</td><td class="text-right" style="font-weight:700; color:#0f766e;" id="sum-active-members">0 জন</td></tr>
+                                    <tr><td>বাতিল সদস্য সংখ্যা</td><td class="text-right" style="font-weight:700; color:#dc2626;" id="sum-cancelled-members">0 জন</td></tr>
+                                    <tr><td>মোট ঋণ আসল ও সুদ আদায়</td><td class="text-right mono" style="color:#0f766e;" id="sum-loan-split">৳0.00 + ৳0.00</td></tr>
+                                    <tr><td>সর্বমোট আয় (সুদ+ফি+অন্যান্য)</td><td class="text-right mono" style="color:#16a34a;" id="sum-income">৳0.00</td></tr>
+                                    <tr><td>সর্বমোট ব্যয় (Expense)</td><td class="text-right mono" style="color:#dc2626;" id="sum-expense">৳0.00</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">সাম্প্রতিক লেনদেন</div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr><th>তারিখ</th><th>বিবরণ</th><th class="text-right">পরিমাণ</th></tr>
+                                </thead>
+                                <tbody id="dash-recent-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: MIS -->
+            <section id="tab-mis" class="tab-section hidden">
+                <div class="grid-2">
+                    <div>
+                        <div class="card">
+                            <div class="card-title">১. কেন্দ্র পরিচালনাকারী / কর্মী যোগ ও এডিট</div>
+                            <p class="card-sub">কর্মীর অধীনে কোনো কেন্দ্র থাকলে কর্মী ডিলেট হবে না, শুধু এডিট করা যাবে।</p>
+                            <form id="worker-form" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                                <div style="flex:1; min-width:140px;">
+                                    <input type="text" id="worker-name" required placeholder="কর্মীর নাম *">
+                                </div>
+                                <div style="width:145px;">
+                                    <input type="text" id="worker-phone" maxlength="11" placeholder="১১ ডিজিট মোবাইল">
+                                </div>
+                                <button type="submit" class="btn btn-dark">কর্মী যুক্ত</button>
+                            </form>
+                            <div id="workers-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title">২. নতুন কেন্দ্র তৈরি</div>
+                            <p class="card-sub">প্রতি কেন্দ্রে সর্বোচ্চ ২০ জন সক্রিয় সদস্য। কোনো লেনদেন থাকলে কেন্দ্র ডিলেট করা যাবে না।</p>
+                            <form id="center-form">
+                                <div class="grid-2" style="gap:10px;">
+                                    <div class="form-group">
+                                        <label>অটো সিরিয়াল নাম্বার</label>
+                                        <input type="text" id="center-auto-serial" readonly value="#1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>কেন্দ্রের নাম *</label>
+                                        <input type="text" id="center-name" required placeholder="যেমন: শাপলা কেন্দ্র">
+                                    </div>
+                                </div>
+                                <div class="grid-2" style="gap:10px;">
+                                    <div class="form-group">
+                                        <label>সাপ্তাহিক/মাসিক সভার বার</label>
+                                        <select id="center-day">
+                                            <option value="শনিবার">শনিবার</option>
+                                            <option value="রবিবার">রবিবার</option>
+                                            <option value="সোমবার">সোমবার</option>
+                                            <option value="মঙ্গলবার">মঙ্গলবার</option>
+                                            <option value="বুধবার">বুধবার</option>
+                                            <option value="বৃহস্পতিবার">বৃহস্পতিবার</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>দায়িত্বপ্রাপ্ত কর্মী</label>
+                                        <select id="center-worker"></select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width:100%;">কেন্দ্র সংরক্ষণ করুন</button>
+                            </form>
+
+                            <div style="margin-top:14px; border-top:1px solid #e2e8f0; padding-top:12px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <strong style="font-size:13px;">কেন্দ্র তালিকা</strong>
+                                    <select id="filter-center-by-worker" style="width:auto; padding:4px 8px; font-size:12px;"></select>
+                                </div>
+                                <div id="centers-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">৩. নতুন সদস্য ভর্তি ফর্ম</div>
+                        <p class="card-sub">ইউনিক NID এবং ১১ ডিজিটের ইউনিক মোবাইল নাম্বার বাধ্যতামূলক।</p>
+                        <form id="member-admit-form">
+                            <div class="grid-2" style="gap:10px;">
+                                <div class="form-group">
+                                    <label>কেন্দ্র নির্বাচন *</label>
+                                    <select id="mem-center" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>সদস্যের নাম *</label>
+                                    <input type="text" id="mem-name" required placeholder="পূর্ণ নাম">
+                                </div>
+                                <div class="form-group">
+                                    <label>পিতা / স্বামীর নাম *</label>
+                                    <input type="text" id="mem-guardian" required placeholder="পিতা বা স্বামীর নাম">
+                                </div>
+                                <div class="form-group">
+                                    <label>NID নাম্বার (ইউনিক) *</label>
+                                    <input type="text" id="mem-nid" required placeholder="জাতীয় পরিচয়পত্র নাম্বার">
+                                </div>
+                                <div class="form-group">
+                                    <label>মোবাইল নাম্বার (১১ ডিজিট, ইউনিক) *</label>
+                                    <input type="text" id="mem-phone" required maxlength="11" placeholder="01XXXXXXXXX">
+                                </div>
+                                <div class="form-group">
+                                    <label>ঠিকানা</label>
+                                    <input type="text" id="mem-address" placeholder="গ্রাম / মহল্লা">
+                                </div>
+                            </div>
+
+                            <div class="checkbox-row">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chk-adm-fee" checked>
+                                    <span>ভর্তি ফি (<span id="lbl-adm-fee">৳20</span>)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chk-pb-fee" checked>
+                                    <span>পাশবই ফি (<span id="lbl-pb-fee">৳50</span>)</span>
+                                </label>
+                                <span style="margin-left:auto; font-size:12px; font-weight:700; color:#0f766e;">
+                                    মোট ফি: <span id="adm-fee-total">৳70.00</span>
+                                </span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width:100%;">সদস্য ভর্তি সম্পন্ন করুন</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+                        <div>
+                            <div class="card-title">সক্রিয় সদস্য তালিকা</div>
+                            <div style="font-size:12px; color:#64748b;">কেন্দ্র বা কর্মী অনুযায়ী ফিল্টার ও সার্চ করুন</div>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <select id="filter-mem-center" style="width:auto;"></select>
+                            <select id="filter-mem-worker" style="width:auto;"></select>
+                            <input type="text" id="search-mem" placeholder="নাম, NID বা মোবাইল খুঁজুন..." style="width:200px;">
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>কেন্দ্র ও কর্মী</th>
+                                    <th>সদস্য নং</th>
+                                    <th>নাম ও অভিভাবক</th>
+                                    <th>NID ও মোবাইল</th>
+                                    <th class="text-right">সঞ্চয় স্থিতি</th>
+                                    <th class="text-right">ঋণ বকেয়া</th>
+                                    <th class="text-center no-print">অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="active-members-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">বাতিলকৃত সদস্য তালিকা (সকল লেনদেন সংরক্ষিত)</div>
+                    <p class="card-sub">সদস্য বাতিল হলেও তার সকল লেনদেনের তথ্য ও সাবসিডি লেজার সংরক্ষিত থাকবে।</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>কেন্দ্র</th>
+                                    <th>নাম</th>
+                                    <th>NID</th>
+                                    <th>মোবাইল</th>
+                                    <th>কারণ</th>
+                                    <th class="text-center no-print">অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cancelled-members-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: SAVINGS & LOAN -->
+            <section id="tab-savings-loan" class="tab-section hidden">
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">সঞ্চয় আদায় ও উত্তোলন</div>
+                        <p class="card-sub">একই সদস্যের একই দিনে একাধিকবার সঞ্চয় আদায় বা উত্তোলন নেওয়া যাবে না।</p>
+                        <form id="savings-form">
+                            <div class="form-group">
+                                <label>সক্রিয় সদস্য নির্বাচন *</label>
+                                <select id="sav-member" required></select>
+                            </div>
+                            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:12px; display:flex; justify-content:space-between; font-size:13px;">
+                                <span>বর্তমান সঞ্চয়: <strong id="sav-preview-bal" class="mono" style="color:#1d4ed8;">৳0.00</strong></span>
+                                <span>চলমান ঋণ: <strong id="sav-preview-loan" class="mono" style="color:#dc2626;">৳0.00</strong></span>
+                            </div>
+                            <div class="grid-2" style="gap:10px;">
+                                <div class="form-group">
+                                    <label>লেনদেনের ধরন *</label>
+                                    <select id="sav-type">
+                                        <option value="DEPOSIT">সঞ্চয় আদায় (Deposit)</option>
+                                        <option value="WITHDRAW">সঞ্চয় উত্তোলন (Withdraw)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>টাকার পরিমাণ *</label>
+                                    <input type="number" id="sav-amount" required min="1" step="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">সঞ্চয় লেনদেন সংরক্ষণ করুন</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">নতুন ঋণ বিতরণ</div>
+                        <p class="card-sub">সদস্যের সঞ্চয় না থাকলে ঋণ বিতরণ করা যাবে না। ঋণ বিতরণের সময় সঞ্চয়ের পরিমাণ দেখাবে।</p>
+                        <form id="loan-disburse-form">
+                            <div class="form-group">
+                                <label>সক্রিয় সদস্য নির্বাচন *</label>
+                                <select id="loan-member" required></select>
+                            </div>
+                            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+                                <span>সদস্যের বর্তমান সঞ্চয়: <strong id="loan-mem-savings" class="mono" style="color:#1d4ed8;">৳0.00</strong></span>
+                                <span id="loan-mem-sav-status" class="badge badge-cancelled">সঞ্চয় নেই</span>
+                            </div>
+                            <div class="grid-2" style="gap:10px;">
+                                <div class="form-group">
+                                    <label>ঋণের খাত বা প্রকল্প *</label>
+                                    <select id="loan-sector">
+                                        <option value="ক্ষুদ্র ব্যবসা">ক্ষুদ্র ব্যবসা</option>
+                                        <option value="কৃষি">কৃষি</option>
+                                        <option value="মৎস্য চাষ">মৎস্য চাষ</option>
+                                        <option value="গবাদি পশু ও হাঁস-মুরগি">গবাদি পশু ও হাঁস-মুরগি</option>
+                                        <option value="ক্ষুদ্র শিল্প">ক্ষুদ্র শিল্প</option>
+                                        <option value="জরুরি প্রয়োজন">জরুরি প্রয়োজন</option>
+                                        <option value="CUSTOM">অন্যান্য (নিচে লিখুন)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>মূল ঋণের পরিমাণ *</label>
+                                    <input type="number" id="loan-amount" required min="100" step="1" placeholder="যেমন: 10000">
+                                </div>
+                            </div>
+                            <div id="loan-custom-sector-box" class="form-group hidden">
+                                <label>কাস্টম প্রকল্প / খাতের নাম *</label>
+                                <input type="text" id="loan-custom-sector" placeholder="প্রকল্প বা খাতের নাম লিখুন">
+                            </div>
+                            <div style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:10px; margin-bottom:12px; font-size:12px;">
+                                <div style="display:flex; justify-content:space-between;"><span>ঋণ বীমা (<span id="lbl-ins-pct">1</span>% আয়ে যুক্ত):</span><strong id="loan-calc-ins" class="mono">৳0.00</strong></div>
+                                <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>মোট পরিশোধযোগ্য (<span id="lbl-loan-months">10</span> মাস):</span><strong id="loan-calc-total" class="mono">৳0.00</strong></div>
+                                <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>মাসিক কিস্তি টার্গেট:</span><strong id="loan-calc-monthly" class="mono" style="color:#0f766e;">৳0.00</strong></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">ঋণ বিতরণ করুন</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">ঋণ কিস্তি আদায় (একই দিনে একাধিকবার নয়; আসল ও সুদ আলাদা)</div>
+                    <form id="loan-collect-form" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; align-items:end; margin-bottom:18px;">
+                        <div>
+                            <label>চলমান ঋণধারী সদস্য *</label>
+                            <select id="collect-loan-select" required></select>
+                        </div>
+                        <div>
+                            <label>আদায়কৃত কিস্তির টাকা *</label>
+                            <input type="number" id="collect-loan-amount" required min="1" step="0.01" placeholder="0.00">
+                        </div>
+                        <button type="submit" class="btn btn-success">কিস্তি জমা নিন</button>
+                    </form>
+
+                    <div class="card-title" style="font-size:14px;">চলমান ঋণসমূহ</div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>সদস্য</th>
+                                    <th>ঋণের খাত / প্রকল্প</th>
+                                    <th class="text-right">মূল ঋণ</th>
+                                    <th class="text-right">মোট পরিশোধযোগ্য</th>
+                                    <th class="text-right">পরিশোধিত</th>
+                                    <th class="text-right">অবশিষ্ট বকেয়া</th>
+                                    <th class="text-right">মাসিক টার্গেট</th>
+                                    <th class="text-center no-print">ডিলেট</th>
+                                </tr>
+                            </thead>
+                            <tbody id="active-loans-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3C: COLLECTION SCHEDULE -->
+            <section id="tab-collection-schedule" class="tab-section hidden">
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <div class="card-title">সঞ্চয় ও ঋণ আদায় সূচি (Collection Schedule)</div>
+                            <div style="font-size:12px; color:#64748b;">কেন্দ্র ও কর্মী অনুযায়ী সঞ্চয় স্থিতি, মাসিক ঋণ কিস্তি টার্গেট এবং আদায় এন্ট্রি</div>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+                            <select id="sched-filter-center" style="width:auto;"></select>
+                            <select id="sched-filter-worker" style="width:auto;"></select>
+                        </div>
+                    </div>
+
+                    <div class="grid-4" style="margin-bottom:14px;">
+                        <div class="stat-box" style="padding:10px;">
+                            <div class="stat-label">মোট সঞ্চয় স্থিতি (ফিল্টারকৃত)</div>
+                            <div class="stat-val mono" style="font-size:18px; color:#1d4ed8;" id="sched-tot-sav">৳0.00</div>
+                        </div>
+                        <div class="stat-box" style="padding:10px;">
+                            <div class="stat-label">মোট চলমান ঋণ বকেয়া</div>
+                            <div class="stat-val mono" style="font-size:18px; color:#dc2626;" id="sched-tot-due">৳0.00</div>
+                        </div>
+                        <div class="stat-box" style="padding:10px;">
+                            <div class="stat-label">মাসিক কিস্তি টার্গেট যোগফল</div>
+                            <div class="stat-val mono" style="font-size:18px; color:#0f766e;" id="sched-tot-target">৳0.00</div>
+                        </div>
+                        <div class="stat-box" style="padding:10px;">
+                            <div class="stat-label">নির্বাচিত তারিখে আদায়</div>
+                            <div class="stat-val mono" style="font-size:16px; color:#16a34a;" id="sched-today-col">৳0.00</div>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>কেন্দ্র ও নং</th>
+                                    <th>সদস্যের নাম</th>
+                                    <th class="text-right">বর্তমান সঞ্চয়</th>
+                                    <th class="text-right">ঋণ বকেয়া</th>
+                                    <th class="text-right">মাসিক কিস্তি টার্গেট</th>
+                                    <th class="text-right no-print">সঞ্চয় আদায়</th>
+                                    <th class="text-right no-print">ঋণ কিস্তি আদায়</th>
+                                    <th class="text-center no-print">জমা</th>
+                                </tr>
+                            </thead>
+                            <tbody id="collection-schedule-tbody" class="mono"></tbody>
+                            <tfoot>
+                                <tr style="background:#f0fdfa; font-weight:800;" class="mono">
+                                    <td colspan="2" style="font-family:inherit;">সর্বমোট (TOTAL)</td>
+                                    <td class="text-right" style="color:#1d4ed8;" id="sched-ft-sav">0.00</td>
+                                    <td class="text-right" style="color:#dc2626;" id="sched-ft-due">0.00</td>
+                                    <td class="text-right" style="color:#0f766e;" id="sched-ft-target">0.00</td>
+                                    <td colspan="3" class="no-print"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3B: MEMBER SUBSIDIARY LEDGER -->
+            <section id="tab-member-ledger" class="tab-section hidden">
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <div class="card-title">সদস্যভিত্তিক সাবসিডি লেজার (সক্রিয় ও বাতিল সকল সদস্য)</div>
+                            <div style="font-size:12px; color:#64748b;">সদস্য বাতিল হলেও তার পূর্বের সকল লেনদেন ও খতিয়ান এখানে সংরক্ষিত থাকে</div>
+                        </div>
+                        <div style="min-width:260px;" class="no-print">
+                            <select id="sub-ledger-member"></select>
+                        </div>
+                    </div>
+
+                    <div id="sub-ledger-summary" class="grid-4" style="margin-bottom:14px;"></div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>তারিখ</th>
+                                    <th>বিবরণ</th>
+                                    <th class="text-right">সঞ্চয় জমা</th>
+                                    <th class="text-right">সঞ্চয় উত্তোলন</th>
+                                    <th class="text-right">সঞ্চয় স্থিতি</th>
+                                    <th class="text-right">ঋণ বিতরণ (আসল)</th>
+                                    <th class="text-right">ঋণ আসল আদায়</th>
+                                    <th class="text-right">ঋণ সুদ আদায়</th>
+                                    <th class="text-right">ঋণ বকেয়া (আসল+সুদ)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sub-ledger-tbody" class="mono"></tbody>
+                            <tfoot>
+                                <tr style="background:#f0fdfa; font-weight:800;" class="mono">
+                                    <td colspan="2" style="font-family:inherit;">সর্বমোট (TOTAL)</td>
+                                    <td class="text-right" style="color:#16a34a;" id="sub-tot-savin">0.00</td>
+                                    <td class="text-right" style="color:#dc2626;" id="sub-tot-savout">0.00</td>
+                                    <td class="text-right" style="color:#1d4ed8;" id="sub-tot-savbal">0.00</td>
+                                    <td class="text-right" id="sub-tot-lndisb">0.00</td>
+                                    <td class="text-right" style="color:#16a34a;" id="sub-tot-lnprin">0.00</td>
+                                    <td class="text-right" style="color:#0f766e;" id="sub-tot-lnint">0.00</td>
+                                    <td class="text-right" style="color:#dc2626;" id="sub-tot-lndue">0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: CASHBOOK -->
+            <section id="tab-cashbook" class="tab-section hidden">
+                <div class="card">
+                    <div class="card-title">অন্যান্য আয় ও ব্যয় এন্ট্রি</div>
+                    <p class="card-sub">অফিস ভাড়া, বেতন, স্টেশনারি বা অন্যান্য আয়-ব্যয় খাত নির্বাচন করে যুক্ত করুন।</p>
+                    <form id="ie-form" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:10px; align-items:end;">
+                        <div>
+                            <label>লেনদেনের ধরন *</label>
+                            <select id="ie-type">
+                                <option value="INCOME">অন্যান্য আয় (Income)</option>
+                                <option value="EXPENSE">ব্যয় / খরচ (Expense)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>খাত (Sector) *</label>
+                            <select id="ie-head">
+                                <option value="OTHER_INCOME">অন্যান্য আয়</option>
+                                <option value="EXPENSE_RENT">অফিস ভাড়া ও বিদ্যুৎ (ব্যয়)</option>
+                                <option value="EXPENSE_SALARY">কর্মী বেতন ও ভাতা (ব্যয়)</option>
+                                <option value="EXPENSE_STATIONERY">কাগজপত্র ও স্টেশনারি (ব্যয়)</option>
+                                <option value="EXPENSE_OTHER">অন্যান্য অফিস খরচ (ব্যয়)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>টাকার পরিমাণ *</label>
+                            <input type="number" id="ie-amount" required min="1" step="0.01" placeholder="0.00">
+                        </div>
+                        <div>
+                            <label>বিবরণ *</label>
+                            <input type="text" id="ie-note" required placeholder="বিস্তারিত বিবরণ">
+                        </div>
+                        <button type="submit" class="btn btn-dark">সংরক্ষণ করুন</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+                        <div>
+                            <div class="card-title">পূর্ণাঙ্গ ক্যাশবুক (তারিখভিত্তিক ফিল্টার ও ঋণ আসল-সুদ আলাদা)</div>
+                            <div style="font-size:12px; color:#64748b;">দিন বা মাস ক্লোজ হলে ডিলেট/Undo বন্ধ থাকে; সেই তারিখে গিয়ে সংশোধন করতে হয়</div>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;" class="no-print">
+                            <input type="date" id="cb-filter-date" style="width:auto; padding:5px 8px; font-size:12px;">
+                            <button type="button" id="btn-cb-show-all" class="btn btn-outline btn-sm">সব তারিখ</button>
+                            <button type="button" id="btn-quick-undo" class="btn btn-warning btn-sm">সর্বশেষ ডিলেট Undo</button>
+                            <button type="button" id="btn-zero-cash" class="btn btn-danger btn-sm">হাতে নগদ ০ করুন</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>তারিখ</th>
+                                    <th>বিবরণ</th>
+                                    <th class="text-right">প্রারম্ভিক</th>
+                                    <th class="text-right">সঞ্চয় আদায়</th>
+                                    <th class="text-right">ঋণ আসল আদায়</th>
+                                    <th class="text-right">ঋণ সুদ আদায়</th>
+                                    <th class="text-right">ফি/অন্যান্য আয়</th>
+                                    <th class="text-right">সঞ্চয় উত্তোলন</th>
+                                    <th class="text-right">ঋণ বিতরণ</th>
+                                    <th class="text-right">ব্যয়</th>
+                                    <th class="text-right">হাতে নগদ</th>
+                                    <th class="text-center no-print">ডিলেট</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cashbook-tbody" class="mono"></tbody>
+                            <tfoot>
+                                <tr style="background:#f0fdfa; font-weight:800;" class="mono">
+                                    <td colspan="3" style="font-family:inherit;">সর্বমোট (TOTAL)</td>
+                                    <td class="text-right" id="cb-tot-savin">0.00</td>
+                                    <td class="text-right" id="cb-tot-loanprin">0.00</td>
+                                    <td class="text-right" id="cb-tot-loanint">0.00</td>
+                                    <td class="text-right" id="cb-tot-inc">0.00</td>
+                                    <td class="text-right" id="cb-tot-savout">0.00</td>
+                                    <td class="text-right" id="cb-tot-loanout">0.00</td>
+                                    <td class="text-right" id="cb-tot-exp">0.00</td>
+                                    <td class="text-right" style="color:#0f766e;" id="cb-tot-cash">0.00</td>
+                                    <td class="no-print"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: SECTOR-WISE LEDGER BOOK -->
+            <section id="tab-ledger" class="tab-section hidden">
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <div class="card-title">খাতভিত্তিক লেজার বুক (তারিখভিত্তিক মোট ও নীট মোট)</div>
+                            <div style="font-size:12px; color:#64748b;">ক্যাশবুকের প্রতিটি লেনদেনের খাতভিত্তিক, তারিখভিত্তিক ও নীট মোট খতিয়ান</div>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+                            <input type="date" id="ledger-date-filter" style="width:auto; padding:5px 8px; font-size:12px;">
+                            <button type="button" id="btn-ledger-all-dates" class="btn btn-outline btn-sm">সব তারিখ</button>
+                            <select id="ledger-filter" style="width:auto;">
+                                <option value="ALL">ক্যাশবুকের সকল খাত</option>
+                                <option value="SAVINGS_DEPOSIT">সঞ্চয় আদায় খাত (জমা)</option>
+                                <option value="SAVINGS_WITHDRAW">সঞ্চয় উত্তোলন খাত (প্রদান)</option>
+                                <option value="LOAN_DISBURSE">ঋণ বিতরণ খাত (প্রদান)</option>
+                                <option value="LOAN_PRINCIPAL">ঋণ আসল আদায় খাত (জমা)</option>
+                                <option value="LOAN_INTEREST">ঋণ সুদ আদায় খাত (আয়)</option>
+                                <option value="ADMISSION_FEE">ভর্তি ফি খাত (আয়)</option>
+                                <option value="PASSBOOK_FEE">পাশবই ফি খাত (আয়)</option>
+                                <option value="LOAN_INSURANCE">ঋণ বীমা খাত (আয়)</option>
+                                <option value="OTHER_INCOME">অন্যান্য আয় খাত (আয়)</option>
+                                <option value="EXPENSE_RENT">অফিস ভাড়া ও বিদ্যুৎ (ব্যয়)</option>
+                                <option value="EXPENSE_SALARY">কর্মী বেতন ও ভাতা (ব্যয়)</option>
+                                <option value="EXPENSE_STATIONERY">কাগজপত্র ও স্টেশনারি (ব্যয়)</option>
+                                <option value="EXPENSE_OTHER">অন্যান্য অফিস খরচ (ব্যয়)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="ledger-cards-grid" class="grid-4" style="margin-bottom:14px;"></div>
+
+                    <div class="grid-4" style="margin-bottom:14px;">
+                        <div class="stat-box" style="padding:10px;">
+                            <div class="stat-label">নির্বাচিত তারিখের জমা মোট</div>
+                            <div class="stat-val mono" style="font-size:16px; color:#16a34a;" id="led-date-inc">৳0.00</div>
+                        </div>
+                        <div class="stat-box" style="padding:10px;">
+                            <div class="stat-label">নির্বাচিত তারিখের প্রদান/ব্যয় মোট</div>
+                            <div class="stat-val mono" style="font-size:16px; color:#dc2626;" id="led-date-exp">৳0.00</div>
+                        </div>
+                        <div class="stat-box" style="padding:10px;">
+                            <div class="stat-label">নির্বাচিত তারিখের নীট মোট</div>
+                            <div class="stat-val mono" style="font-size:16px; color:#0f766e;" id="led-date-net">৳0.00</div>
+                        </div>
+                        <div class="stat-box" style="padding:10px;">
+                            <div class="stat-label">সকল খাতের নীট মোট (Net Total)</div>
+                            <div class="stat-val mono" style="font-size:16px; color:#1d4ed8;" id="led-all-net">৳0.00</div>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>তারিখ</th>
+                                    <th>খাতের নাম</th>
+                                    <th>বিবরণ</th>
+                                    <th class="text-right">জমা / প্রাপ্তি (In)</th>
+                                    <th class="text-right">প্রদান / ব্যয় (Out)</th>
+                                    <th class="text-right">খাতভিত্তিক জের</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledger-tbody" class="mono"></tbody>
+                            <tfoot>
+                                <tr style="background:#f8fafc; font-weight:800;" class="mono">
+                                    <td colspan="3" style="font-family:inherit;">নির্বাচিত খাত ও তারিখের মোট</td>
+                                    <td class="text-right" style="color:#16a34a;" id="led-tot-inc">৳0.00</td>
+                                    <td class="text-right" style="color:#dc2626;" id="led-tot-exp">৳0.00</td>
+                                    <td class="text-right" style="color:#0f766e;" id="led-tot-bal">৳0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: REGISTERS -->
+            <section id="tab-registers" class="tab-section hidden">
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;" class="no-print">
+                        <div class="card-title">সমিতির রেজিস্টারসমূহ (A4 প্রিন্টযোগ্য)</div>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            <button type="button" class="btn btn-primary btn-sm reg-tab-btn" data-reg="member">সদস্য রেজিস্টার</button>
+                            <button type="button" class="btn btn-outline btn-sm reg-tab-btn" data-reg="savings">সঞ্চয় রেজিস্টার</button>
+                            <button type="button" class="btn btn-outline btn-sm reg-tab-btn" data-reg="loan-disb">ঋণ বিতরণ রেজিস্টার</button>
+                            <button type="button" class="btn btn-outline btn-sm reg-tab-btn" data-reg="loan-col">ঋণ আদায় রেজিস্টার</button>
+                        </div>
+                    </div>
+                    <div id="register-output" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- TAB 7: DELETE & UNDO HISTORY -->
+            <section id="tab-undo-bin" class="tab-section hidden">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <div>
+                            <div class="card-title">ডিলেট ও Undo হিস্ট্রি (রিসাইকেল বিন)</div>
+                            <div style="font-size:12px; color:#64748b;">দিন বা মাস ক্লোজ থাকলে Undo করা যাবে না; নির্দিষ্ট তারিখে গিয়ে লক খুলে Undo করতে হবে।</div>
+                        </div>
+                        <span id="undo-count-badge" class="badge badge-info">0 টি আইটেম</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ডিলেটের সময়</th>
+                                    <th>ধরন</th>
+                                    <th>বিস্তারিত বিবরণ</th>
+                                    <th class="text-center no-print">অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="undo-bin-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 8: SETTINGS & BACKUP -->
+            <section id="tab-settings" class="tab-section hidden">
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">সমিতির নীতিমালা ও তথ্য সেটিংস</div>
+                        <form id="settings-form">
+                            <div class="form-group">
+                                <label>সমিতির নাম</label>
+                                <input type="text" id="set-name" required>
+                            </div>
+                            <div class="grid-2" style="gap:10px;">
+                                <div class="form-group">
+                                    <label>কেন্দ্রে সর্বোচ্চ সদস্য</label>
+                                    <input type="number" id="set-max-mem" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>ভর্তি ফি (টাকা)</label>
+                                    <input type="number" id="set-adm-fee" min="0" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>পাশবই ফি (টাকা)</label>
+                                    <input type="number" id="set-pb-fee" min="0" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>ঋণের মেয়াদ (মাস)</label>
+                                    <input type="number" id="set-loan-months" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>১০০ টাকায় পরিশোধযোগ্য</label>
+                                    <input type="number" id="set-payable-100" min="100" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>ঋণ বীমা হার (%)</label>
+                                    <input type="number" id="set-ins-pct" min="0" step="0.1" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">সেটিংস সংরক্ষণ করুন</button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <div class="card">
+                            <div class="card-title">লগইন পাসওয়ার্ড পরিবর্তন</div>
+                            <form id="password-form">
+                                <div class="form-group">
+                                    <label>বর্তমান পাসওয়ার্ড *</label>
+                                    <input type="password" id="pass-old" required>
+                                </div>
+                                <div class="grid-2" style="gap:10px;">
+                                    <div class="form-group">
+                                        <label>নতুন পাসওয়ার্ড *</label>
+                                        <input type="password" id="pass-new" required minlength="4">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>নতুন পাসওয়ার্ড নিশ্চিত করুন *</label>
+                                        <input type="password" id="pass-confirm" required minlength="4">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-dark" style="width:100%;">পাসওয়ার্ড পরিবর্তন করুন</button>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title">JSON ব্যাকআপ ও Google Sheet সিঙ্ক</div>
+                            <div class="form-group">
+                                <label>Google Apps Script Web App URL</label>
+                                <input type="url" id="set-gsheet-url" placeholder="https://script.google.com/macros/s/.../exec">
+                            </div>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                                <button type="button" id="btn-gsheet-push" class="btn btn-success btn-sm">Google Sheet-এ পাঠান</button>
+                                <button type="button" id="btn-gsheet-pull" class="btn btn-primary btn-sm">Google Sheet থেকে আনুন</button>
+                            </div>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid #e2e8f0; padding-top:12px;">
+                                <button type="button" id="btn-export-json" class="btn btn-dark btn-sm">JSON ব্যাকআপ ডাউনলোড</button>
+                                <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
+                                    JSON রিস্টোর করুন
+                                    <input type="file" id="import-json-file" accept=".json" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- EDIT WORKER MODAL -->
+    <div id="modal-edit-worker" class="modal-backdrop hidden no-print">
+        <div class="modal-card">
+            <h3 style="margin-bottom:12px;">কর্মী / কেন্দ্র পরিচালনাকারী সম্পাদনা</h3>
+            <form id="edit-worker-form">
+                <input type="hidden" id="edit-wrk-id">
+                <div class="form-group">
+                    <label>কর্মীর নাম *</label>
+                    <input type="text" id="edit-wrk-name" required>
+                </div>
+                <div class="form-group">
+                    <label>১১ ডিজিট মোবাইল নাম্বার</label>
+                    <input type="text" id="edit-wrk-phone" maxlength="11">
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('modal-edit-worker')">বাতিল</button>
+                    <button type="submit" class="btn btn-primary btn-sm">আপডেট করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT CENTER MODAL -->
+    <div id="modal-edit-center" class="modal-backdrop hidden no-print">
+        <div class="modal-card">
+            <h3 style="margin-bottom:12px;">কেন্দ্রের তথ্য সম্পাদনা</h3>
+            <form id="edit-center-form">
+                <input type="hidden" id="edit-ctr-id">
+                <div class="form-group">
+                    <label>কেন্দ্রের নাম *</label>
+                    <input type="text" id="edit-ctr-name" required>
+                </div>
+                <div class="form-group">
+                    <label>সভার বার</label>
+                    <select id="edit-ctr-day">
+                        <option value="শনিবার">শনিবার</option>
+                        <option value="রবিবার">রবিবার</option>
+                        <option value="সোমবার">সোমবার</option>
+                        <option value="মঙ্গলবার">মঙ্গলবার</option>
+                        <option value="বুধবার">বুধবার</option>
+                        <option value="বৃহস্পতিবার">বৃহস্পতিবার</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>দায়িত্বপ্রাপ্ত কর্মী</label>
+                    <select id="edit-ctr-worker"></select>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('modal-edit-center')">বাতিল</button>
+                    <button type="submit" class="btn btn-primary btn-sm">আপডেট করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT MEMBER MODAL -->
+    <div id="modal-edit-member" class="modal-backdrop hidden no-print">
+        <div class="modal-card">
+            <h3 style="margin-bottom:12px;">সদস্যের তথ্য সম্পাদনা</h3>
+            <form id="edit-member-form">
+                <input type="hidden" id="edit-mem-id">
+                <div class="form-group">
+                    <label>সদস্যের নাম *</label>
+                    <input type="text" id="edit-mem-name" required>
+                </div>
+                <div class="form-group">
+                    <label>পিতা / স্বামীর নাম *</label>
+                    <input type="text" id="edit-mem-guardian" required>
+                </div>
+                <div class="form-group">
+                    <label>NID নাম্বার (ইউনিক) *</label>
+                    <input type="text" id="edit-mem-nid" required>
+                </div>
+                <div class="form-group">
+                    <label>মোবাইল নাম্বার (১১ ডিজিট, ইউনিক) *</label>
+                    <input type="text" id="edit-mem-phone" required maxlength="11">
+                </div>
+                <div class="form-group">
+                    <label>ঠিকানা</label>
+                    <input type="text" id="edit-mem-address">
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('modal-edit-member')">বাতিল</button>
+                    <button type="submit" class="btn btn-primary btn-sm">আপডেট করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const DB_KEY = 'SUPER_ELEVEN_SOMITI_OFFLINE_DB_V3';
+            const AUTH_KEY = 'SUPER_ELEVEN_SOMITI_SESSION_V3';
+
+            function defaultDb() {
+                const today = new Date().toISOString().slice(0, 10);
+                return {
+                    settings: {
+                        somitiName: 'সুপার ইলেভেন সমবায় সমিতি',
+                        password: '1234',
+                        maxMembersPerCenter: 20,
+                        admissionFee: 20,
+                        passbookFee: 50,
+                        loanMonths: 10,
+                        payablePer100: 120,
+                        insurancePct: 1,
+                        gsheetUrl: ''
+                    },
+                    activeDate: today,
+                    closedDates: {},
+                    workers: [],
+                    centers: [],
+                    members: [],
+                    loans: [],
+                    transactions: [],
+                    deletedItems: []
+                };
+            }
+
+            let db = loadDb();
+            let activeReg = 'member';
+            let cbDateFilter = '';
+            let ledgerDateFilter = '';
+
+            function loadDb() {
+                try {
+                    const raw = localStorage.getItem(DB_KEY);
+                    if (!raw) return defaultDb();
+                    const p = JSON.parse(raw);
+                    const d = defaultDb();
+                    return {
+                        settings: { ...d.settings, ...(p.settings || {}) },
+                        activeDate: p.activeDate || d.activeDate,
+                        closedDates: p.closedDates || {},
+                        workers: Array.isArray(p.workers) ? p.workers : [],
+                        centers: Array.isArray(p.centers) ? p.centers : [],
+                        members: Array.isArray(p.members) ? p.members : [],
+                        loans: Array.isArray(p.loans) ? p.loans : [],
+                        transactions: Array.isArray(p.transactions) ? p.transactions : [],
+                        deletedItems: Array.isArray(p.deletedItems) ? p.deletedItems : []
+                    };
+                } catch (e) {
+                    return defaultDb();
+                }
+            }
+
+            function saveDb() {
+                try {
+                    localStorage.setItem(DB_KEY, JSON.stringify(db));
+                } catch (e) {
+                    toast('স্টোরেজ ত্রুটি', 'লোকাল স্টোরেজে সংরক্ষণ করা যায়নি।', 'error');
+                }
+            }
+
+            function esc(s) {
+                return String(s == null ? '' : s)
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+
+            function money(n) {
+                const v = Number(n) || 0;
+                return '৳' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function numFmt(n) {
+                const v = Number(n) || 0;
+                return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function toast(title, msg, type = 'success') {
+                const box = document.getElementById('toast-box');
+                const div = document.createElement('div');
+                div.className = 'toast ' + (type === 'error' ? 'error' : type === 'warning' ? 'warning' : '');
+                div.innerHTML = `<strong>${esc(title)}</strong><div style="font-size:12px; margin-top:2px;">${esc(msg)}</div>`;
+                box.appendChild(div);
+                setTimeout(() => div.remove(), 3800);
+            }
+
+            window.closeModal = function (id) {
+                document.getElementById(id).classList.add('hidden');
+            };
+
+            function isDayClosed(dateStr = db.activeDate) {
+                if (db.closedDates[dateStr]) return true;
+                const monthKey = String(dateStr || '').slice(0, 7);
+                return Boolean(monthKey && db.closedDates['MONTH_' + monthKey]);
+            }
+
+            function shiftDateStr(dateStr, daysToAdd = 0, monthsToAdd = 0) {
+                const parts = String(dateStr || '').split('-').map(Number);
+                if (parts.length !== 3 || parts.some(isNaN)) {
+                    return new Date().toISOString().slice(0, 10);
+                }
+                const dt = new Date(Date.UTC(parts[0], parts[1] - 1 + monthsToAdd, parts[2] + daysToAdd));
+                return dt.toISOString().slice(0, 10);
+            }
+
+            function checkDayOpen(dateStr = db.activeDate) {
+                if (isDayClosed(dateStr)) {
+                    toast('দিন বা মাস ক্লোজ করা আছে', `${dateStr} তারিখ বা মাস ক্লোজ করা আছে। সংশোধন করতে হলে সেই নির্দিষ্ট তারিখে গিয়ে লক খুলে সংশোধন করুন।`, 'warning');
+                    return false;
+                }
+                return true;
+            }
+
+            function hasDuplicateSameDayAction(memberId, dateStr, actionType) {
+                return db.transactions.some(t => t.memberId === memberId && t.date === dateStr && t.category === actionType);
+            }
+
+            function getActiveLoan(memberId) {
+                return db.loans.find(l => l.memberId === memberId && l.status === 'ACTIVE') || null;
+            }
+
+            function getWorkerName(workerId) {
+                if (!workerId) return 'নির্ধারিত নয়';
+                const w = db.workers.find(x => x.id === workerId);
+                return w ? (w.phone ? `${w.name} (${w.phone})` : w.name) : 'নির্ধারিত নয়';
+            }
+
+            function getLedgerHeadTitle(head) {
+                const map = {
+                    SAVINGS_DEPOSIT: 'সঞ্চয় আদায় খাত',
+                    SAVINGS_WITHDRAW: 'সঞ্চয় উত্তোলন খাত',
+                    LOAN_DISBURSE: 'ঋণ বিতরণ খাত',
+                    LOAN_PRINCIPAL: 'ঋণ আসল আদায় খাত',
+                    LOAN_INTEREST: 'ঋণ সুদ আদায় খাত (আয়)',
+                    ADMISSION_FEE: 'ভর্তি ফি (আয়)',
+                    PASSBOOK_FEE: 'পাশবই ফি (আয়)',
+                    LOAN_INSURANCE: 'ঋণ বীমা (আয়)',
+                    OTHER_INCOME: 'অন্যান্য আয়',
+                    EXPENSE_RENT: 'অফিস ভাড়া ও বিদ্যুৎ (ব্যয়)',
+                    EXPENSE_SALARY: 'কর্মী বেতন ও ভাতা (ব্যয়)',
+                    EXPENSE_STATIONERY: 'কাগজপত্র ও স্টেশনারি (ব্যয়)',
+                    EXPENSE_OTHER: 'অন্যান্য অফিস খরচ (ব্যয়)'
+                };
+                return map[head] || 'অন্যান্য খাত';
+            }
+
+            function getLoanCollectSplit(t) {
+                const totalCollect = Number(t.loanIn) || 0;
+                if (totalCollect <= 0) return { principal: 0, interest: 0 };
+                if (t.loanPrincipalIn !== undefined || t.loanInterestIn !== undefined) {
+                    return {
+                        principal: Number(t.loanPrincipalIn) || 0,
+                        interest: Number(t.loanInterestIn) || 0
+                    };
+                }
+                const loan = db.loans.find(l => l.id === t.loanId);
+                if (loan && Number(loan.totalPayable) > 0) {
+                    const prin = Number(((totalCollect * Number(loan.principal)) / Number(loan.totalPayable)).toFixed(2));
+                    const intr = Number((totalCollect - prin).toFixed(2));
+                    return { principal: prin, interest: intr };
+                }
+                return { principal: totalCollect, interest: 0 };
+            }
+
+            function evaluateAutoCancel(member) {
+                if (!member || member.status !== 'ACTIVE') return;
+                const savZero = (Number(member.savingsBalance) || 0) <= 0.005;
+                const loan = getActiveLoan(member.id);
+                const loanZero = !loan || (Number(loan.remainingBalance) || 0) <= 0.005;
+                const hadFinancialHistory = db.transactions.some(t =>
+                    t.memberId === member.id && ((Number(t.savIn) || 0) > 0 || (Number(t.loanOut) || 0) > 0)
+                );
+                if (hadFinancialHistory && savZero && loanZero) {
+                    member.savingsBalance = 0;
+                    member.status = 'CANCELLED';
+                    member.cancelReason = 'সঞ্চয় ও ঋণ উভয়ই ০ হওয়ায় স্বয়ংক্রিয় বাতিল';
+                }
+            }
+
+            // Auth & Session
+            function updateAuthView() {
+                const authed = sessionStorage.getItem(AUTH_KEY) === '1';
+                document.getElementById('login-title').textContent = db.settings.somitiName;
+                if (authed) {
+                    document.getElementById('login-screen').classList.add('hidden');
+                    document.getElementById('app-main').classList.remove('hidden');
+                    renderAll();
+                } else {
+                    document.getElementById('login-screen').classList.remove('hidden');
+                    document.getElementById('app-main').classList.add('hidden');
+                }
+            }
+
+            document.getElementById('login-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const u = document.getElementById('login-user').value.trim().toLowerCase();
+                const p = document.getElementById('login-pass').value.trim();
+                const err = document.getElementById('login-err');
+                if (u === 'admin' && p === String(db.settings.password || '1234').trim()) {
+                    sessionStorage.setItem(AUTH_KEY, '1');
+                    err.classList.add('hidden');
+                    updateAuthView();
+                    toast('লগইন সফল', `${db.settings.somitiName}-এ স্বাগতম।`);
+                } else {
+                    err.textContent = 'ভুল ইউজারনেম বা পাসওয়ার্ড!';
+                    err.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('btn-logout').addEventListener('click', function () {
+                sessionStorage.removeItem(AUTH_KEY);
+                updateAuthView();
+            });
+
+            // Date & Daily/Monthly Close
+            document.getElementById('hdr-date-picker').addEventListener('change', function () {
+                if (this.value) {
+                    db.activeDate = this.value;
+                    cbDateFilter = this.value;
+                    ledgerDateFilter = this.value;
+                    saveDb();
+                    renderAll();
+                }
+            });
+
+            document.getElementById('btn-toggle-day').addEventListener('click', function () {
+                const targetDate = db.activeDate;
+                if (isDayClosed(targetDate)) {
+                    delete db.closedDates[targetDate];
+                    const monthKey = String(targetDate || '').slice(0, 7);
+                    if (monthKey && db.closedDates['MONTH_' + monthKey]) {
+                        delete db.closedDates['MONTH_' + monthKey];
+                    }
+                    saveDb();
+                    renderHeader();
+                    toast('দিন পুনরায় খোলা হয়েছে', `${targetDate} তারিখের লক খুলে দেওয়া হয়েছে।`);
+                } else {
+                    db.closedDates[targetDate] = true;
+                    const nextDate = shiftDateStr(targetDate, 1, 0);
+                    db.activeDate = nextDate;
+                    cbDateFilter = nextDate;
+                    ledgerDateFilter = nextDate;
+                    saveDb();
+                    renderAll();
+                    toast('দিন ক্লোজ ও তারিখ পরিবর্তন', `${targetDate} ক্লোজ হয়েছে এবং স্বয়ংক্রিয়ভাবে পরবর্তী তারিখ (${nextDate}) সেট হয়েছে।`);
+                }
+            });
+
+            document.getElementById('btn-close-month').addEventListener('click', function () {
+                const currentDate = db.activeDate;
+                const monthKey = String(currentDate || '').slice(0, 7);
+                if (!monthKey) return;
+                if (db.closedDates['MONTH_' + monthKey]) {
+                    delete db.closedDates['MONTH_' + monthKey];
+                    saveDb();
+                    renderHeader();
+                    toast('মাস পুনরায় খোলা হয়েছে', `${monthKey} মাসের লক খুলে দেওয়া হয়েছে।`);
+                } else {
+                    db.closedDates['MONTH_' + monthKey] = true;
+                    db.closedDates[currentDate] = true;
+                    const nextMonthDate = shiftDateStr(currentDate, 0, 1);
+                    db.activeDate = nextMonthDate;
+                    cbDateFilter = nextMonthDate;
+                    ledgerDateFilter = nextMonthDate;
+                    saveDb();
+                    renderAll();
+                    toast('মাস ক্লোজ ও তারিখ পরিবর্তন', `${monthKey} মাস ক্লোজ হয়েছে এবং পরবর্তী মাসের তারিখ (${nextMonthDate}) সেট হয়েছে।`);
+                }
+            });
+
+            document.getElementById('btn-print').addEventListener('click', function () {
+                document.getElementById('print-title-somiti').textContent = db.settings.somitiName;
+                document.getElementById('print-sub-info').textContent = `তারিখ: ${db.activeDate} | অবস্থা: ${isDayClosed(db.activeDate) ? 'CLOSED' : 'OPEN'}`;
+                window.print();
+            });
+
+            // Navigation Tabs
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+                    document.getElementById('tab-' + this.dataset.tab).classList.remove('hidden');
+                    renderAll();
+                });
+            });
+
+            // 1. Workers Management
+            document.getElementById('worker-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+                const name = document.getElementById('worker-name').value.trim();
+                const phone = document.getElementById('worker-phone').value.trim();
+                if (!name) return;
+                if (phone && !/^[0-9]{11}$/.test(phone)) {
+                    return toast('মোবাইল ত্রুটি', 'কর্মীর মোবাইল নাম্বার দিলে তা ১১ ডিজিটের হতে হবে।', 'error');
+                }
+                if (phone && db.workers.some(w => w.phone === phone)) {
+                    return toast('ডুপ্লিকেট মোবাইল', 'এই মোবাইল নাম্বার ইতিমধ্যে অন্য কর্মীতে ব্যবহৃত হয়েছে।', 'error');
+                }
+                db.workers.push({ id: 'WRK_' + Date.now(), name, phone });
+                saveDb();
+                this.reset();
+                renderAll();
+                toast('কর্মী যুক্ত হয়েছে', `${name} কর্মী তালিকায় যুক্ত হয়েছেন।`);
+            });
+
+            window.openEditWorker = function (id) {
+                const w = db.workers.find(x => x.id === id);
+                if (!w) return;
+                document.getElementById('edit-wrk-id').value = w.id;
+                document.getElementById('edit-wrk-name').value = w.name;
+                document.getElementById('edit-wrk-phone').value = w.phone || '';
+                document.getElementById('modal-edit-worker').classList.remove('hidden');
+            };
+
+            document.getElementById('edit-worker-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+                const id = document.getElementById('edit-wrk-id').value;
+                const w = db.workers.find(x => x.id === id);
+                if (!w) return;
+                const name = document.getElementById('edit-wrk-name').value.trim();
+                const phone = document.getElementById('edit-wrk-phone').value.trim();
+                if (!name) return;
+                if (phone && !/^[0-9]{11}$/.test(phone)) {
+                    return toast('মোবাইল ত্রুটি', 'মোবাইল নাম্বার দিলে তা ১১ ডিজিটের হতে হবে।', 'error');
+                }
+                if (phone && db.workers.some(x => x.id !== id && x.phone === phone)) {
+                    return toast('ডুপ্লিকেট মোবাইল', 'এই মোবাইল নাম্বার অন্য কর্মীতে ব্যবহৃত হয়েছে।', 'error');
+                }
+                w.name = name;
+                w.phone = phone;
+                saveDb();
+                closeModal('modal-edit-worker');
+                renderAll();
+                toast('কর্মী আপডেট', `${w.name}-এর তথ্য হালনাগাদ হয়েছে।`);
+            });
+
+            window.deleteWorker = function (id) {
+                if (!checkDayOpen()) return;
+                const assignedCenters = db.centers.filter(c => c.workerId === id);
+                if (assignedCenters.length > 0) {
+                    return toast('ডিলেট নিষিদ্ধ', `এই কর্মীর অধীনে ${assignedCenters.length}টি কেন্দ্র রয়েছে। কেন্দ্র থাকলে কর্মী ডিলেট হবে না, শুধু এডিট করা যাবে।`, 'error');
+                }
+                const idx = db.workers.findIndex(w => w.id === id);
+                if (idx === -1) return;
+                const w = db.workers[idx];
+                db.workers.splice(idx, 1);
+                saveDb();
+                renderAll();
+                toast('কর্মী মুছে ফেলা হয়েছে', `${w.name} তালিকা থেকে সরানো হয়েছে।`, 'warning');
+            };
+
+            // 2. Centers Management
+            document.getElementById('center-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+                const name = document.getElementById('center-name').value.trim();
+                const day = document.getElementById('center-day').value;
+                const workerId = document.getElementById('center-worker').value;
+                if (!name) return;
+
+                const nextSerial = db.centers.reduce((m, c) => Math.max(m, Number(c.serial) || 0), 0) + 1;
+                db.centers.push({ id: 'CTR_' + Date.now(), serial: nextSerial, name, meetingDay: day, workerId });
+                saveDb();
+                this.reset();
+                renderAll();
+                toast('কেন্দ্র তৈরি হয়েছে', `কেন্দ্র #${nextSerial} (${name}) যুক্ত করা হয়েছে।`);
+            });
+
+            window.openEditCenter = function (id) {
+                const c = db.centers.find(x => x.id === id);
+                if (!c) return;
+                document.getElementById('edit-ctr-id').value = c.id;
+                document.getElementById('edit-ctr-name').value = c.name;
+                document.getElementById('edit-ctr-day').value = c.meetingDay || 'শনিবার';
+                const sel = document.getElementById('edit-ctr-worker');
+                sel.innerHTML = `<option value="">-- কর্মী নির্বাচন করুন --</option>` +
+                    db.workers.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
+                sel.value = c.workerId || '';
+                document.getElementById('modal-edit-center').classList.remove('hidden');
+            };
+
+            document.getElementById('edit-center-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+                const id = document.getElementById('edit-ctr-id').value;
+                const c = db.centers.find(x => x.id === id);
+                if (!c) return;
+                c.name = document.getElementById('edit-ctr-name').value.trim();
+                c.meetingDay = document.getElementById('edit-ctr-day').value;
+                c.workerId = document.getElementById('edit-ctr-worker').value;
+                saveDb();
+                closeModal('modal-edit-center');
+                renderAll();
+                toast('কেন্দ্র আপডেট', `কেন্দ্র #${c.serial} সংশোধন করা হয়েছে।`);
+            });
+
+            // 3. Member Admission & Management
+            function updateAdmFeePreview() {
+                const a = document.getElementById('chk-adm-fee').checked ? (Number(db.settings.admissionFee) || 0) : 0;
+                const p = document.getElementById('chk-pb-fee').checked ? (Number(db.settings.passbookFee) || 0) : 0;
+                document.getElementById('lbl-adm-fee').textContent = money(db.settings.admissionFee);
+                document.getElementById('lbl-pb-fee').textContent = money(db.settings.passbookFee);
+                document.getElementById('adm-fee-total').textContent = money(a + p);
+            }
+            document.getElementById('chk-adm-fee').addEventListener('change', updateAdmFeePreview);
+            document.getElementById('chk-pb-fee').addEventListener('change', updateAdmFeePreview);
+
+            document.getElementById('member-admit-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+
+                const centerId = document.getElementById('mem-center').value;
+                const name = document.getElementById('mem-name').value.trim();
+                const guardian = document.getElementById('mem-guardian').value.trim();
+                const nid = document.getElementById('mem-nid').value.trim();
+                const phone = document.getElementById('mem-phone').value.trim();
+                const address = document.getElementById('mem-address').value.trim();
+
+                if (!centerId) return toast('কেন্দ্র নেই', 'আগে একটি কেন্দ্র তৈরি করুন।', 'error');
+                const center = db.centers.find(c => c.id === centerId);
+                if (!center) return;
+
+                const activeInCenter = db.members.filter(m => m.centerId === centerId && m.status === 'ACTIVE').length;
+                const maxCap = Number(db.settings.maxMembersPerCenter) || 20;
+                if (activeInCenter >= maxCap) {
+                    return toast('কেন্দ্র পূর্ণ', `প্রতি কেন্দ্রে সর্বোচ্চ ${maxCap} জন সক্রিয় সদস্য ভর্তি করা যাবে।`, 'error');
+                }
+
+                if (!/^[0-9]{10,17}$/.test(nid)) {
+                    return toast('NID ত্রুটি', 'NID নাম্বার ১০ থেকে ১৭ ডিজিটের সংখ্যা হতে হবে।', 'error');
+                }
+                if (db.members.some(m => m.nid === nid && m.status === 'ACTIVE')) {
+                    return toast('NID ডুপ্লিকেট', 'এই NID দিয়ে ইতিমধ্যে একজন সক্রিয় সদস্য ভর্তি আছেন।', 'error');
+                }
+
+                if (!/^[0-9]{11}$/.test(phone)) {
+                    return toast('মোবাইল ত্রুটি', 'মোবাইল নাম্বার অবশ্যই ১১ ডিজিটের হতে হবে।', 'error');
+                }
+                if (db.members.some(m => m.phone === phone)) {
+                    return toast('মোবাইল ডুপ্লিকেট', 'এই মোবাইল নাম্বার ইতিমধ্যে অন্য সদস্যে ব্যবহৃত হয়েছে।', 'error');
+                }
+
+                const nextMemNo = db.members.filter(m => m.centerId === centerId).reduce((m, x) => Math.max(m, Number(x.memberNo) || 0), 0) + 1;
+                const memId = 'MEM_' + Date.now();
+
+                db.members.push({
+                    id: memId,
+                    centerId,
+                    memberNo: nextMemNo,
+                    name,
+                    guardian,
+                    nid,
+                    phone,
+                    address,
+                    savingsBalance: 0,
+                    status: 'ACTIVE',
+                    admittedDate: db.activeDate,
+                    cancelReason: ''
+                });
+
+                const admFee = document.getElementById('chk-adm-fee').checked ? (Number(db.settings.admissionFee) || 0) : 0;
+                const pbFee = document.getElementById('chk-pb-fee').checked ? (Number(db.settings.passbookFee) || 0) : 0;
+
+                if (admFee > 0) {
+                    db.transactions.push({
+                        id: 'TX_' + Date.now() + '_ADM',
+                        date: db.activeDate,
+                        category: 'FEE',
+                        ledgerHead: 'ADMISSION_FEE',
+                        memberId: memId,
+                        description: `ভর্তি ফি — ${name} (কেন্দ্র #${center.serial})`,
+                        savIn: 0, loanIn: 0, income: admFee,
+                        savOut: 0, loanOut: 0, expense: 0
+                    });
+                }
+                if (pbFee > 0) {
+                    db.transactions.push({
+                        id: 'TX_' + Date.now() + '_PB',
+                        date: db.activeDate,
+                        category: 'FEE',
+                        ledgerHead: 'PASSBOOK_FEE',
+                        memberId: memId,
+                        description: `পাশবই ফি — ${name} (কেন্দ্র #${center.serial})`,
+                        savIn: 0, loanIn: 0, income: pbFee,
+                        savOut: 0, loanOut: 0, expense: 0
+                    });
+                }
+
+                saveDb();
+                this.reset();
+                document.getElementById('chk-adm-fee').checked = true;
+                document.getElementById('chk-pb-fee').checked = true;
+                updateAdmFeePreview();
+                renderAll();
+                toast('সদস্য ভর্তি সফল', `${name} (#${nextMemNo}) সক্রিয় তালিকায় যুক্ত হয়েছেন।`);
+            });
+
+            window.openEditMember = function (id) {
+                const m = db.members.find(x => x.id === id);
+                if (!m) return;
+                document.getElementById('edit-mem-id').value = m.id;
+                document.getElementById('edit-mem-name').value = m.name;
+                document.getElementById('edit-mem-guardian').value = m.guardian;
+                document.getElementById('edit-mem-nid').value = m.nid;
+                document.getElementById('edit-mem-phone').value = m.phone;
+                document.getElementById('edit-mem-address').value = m.address || '';
+                document.getElementById('modal-edit-member').classList.remove('hidden');
+            };
+
+            document.getElementById('edit-member-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+                const id = document.getElementById('edit-mem-id').value;
+                const m = db.members.find(x => x.id === id);
+                if (!m) return;
+
+                const nid = document.getElementById('edit-mem-nid').value.trim();
+                const phone = document.getElementById('edit-mem-phone').value.trim();
+
+                if (!/^[0-9]{10,17}$/.test(nid)) return toast('NID ত্রুটি', 'NID ১০-১৭ ডিজিট হতে হবে।', 'error');
+                if (db.members.some(x => x.id !== id && x.nid === nid && x.status === 'ACTIVE')) {
+                    return toast('NID ডুপ্লিকেট', 'এই NID অন্য সক্রিয় সদস্যে আছে।', 'error');
+                }
+                if (!/^[0-9]{11}$/.test(phone)) return toast('মোবাইল ত্রুটি', 'মোবাইল অবশ্যই ১১ ডিজিট হতে হবে।', 'error');
+                if (db.members.some(x => x.id !== id && x.phone === phone)) {
+                    return toast('মোবাইল ডুপ্লিকেট', 'এই মোবাইল অন্য সদস্যে আছে।', 'error');
+                }
+
+                m.name = document.getElementById('edit-mem-name').value.trim();
+                m.guardian = document.getElementById('edit-mem-guardian').value.trim();
+                m.nid = nid;
+                m.phone = phone;
+                m.address = document.getElementById('edit-mem-address').value.trim();
+                saveDb();
+                closeModal('modal-edit-member');
+                renderAll();
+                toast('তথ্য আপডেট', `${m.name}-এর তথ্য সংরক্ষণ করা হয়েছে।`);
+            });
+
+            window.reinstateMember = function (id) {
+                if (!checkDayOpen()) return;
+                const m = db.members.find(x => x.id === id);
+                if (!m) return;
+                if (db.members.some(x => x.id !== id && x.nid === m.nid && x.status === 'ACTIVE')) {
+                    return toast('NID সংঘাত', 'এই NID দিয়ে অন্য সক্রিয় সদস্য আছেন।', 'error');
+                }
+                m.status = 'ACTIVE';
+                m.cancelReason = '';
+                saveDb();
+                renderAll();
+                toast('পুনঃভর্তি সম্পন্ন', `${m.name} পুনরায় সক্রিয় সদস্য হয়েছেন।`);
+            };
+
+            window.viewMemberLedger = function (memberId) {
+                document.getElementById('sub-ledger-member').value = memberId;
+                document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+                const tabBtn = document.querySelector('.nav-tab[data-tab="member-ledger"]');
+                if (tabBtn) tabBtn.classList.add('active');
+                document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+                document.getElementById('tab-member-ledger').classList.remove('hidden');
+                renderAll();
+            };
+
+            // 4. Savings Deposit & Withdrawal
+            function updateSavingsPreview() {
+                const id = document.getElementById('sav-member').value;
+                const m = db.members.find(x => x.id === id);
+                if (!m) {
+                    document.getElementById('sav-preview-bal').textContent = '৳0.00';
+                    document.getElementById('sav-preview-loan').textContent = '৳0.00';
+                    return;
+                }
+                const loan = getActiveLoan(m.id);
+                document.getElementById('sav-preview-bal').textContent = money(m.savingsBalance);
+                document.getElementById('sav-preview-loan').textContent = money(loan ? loan.remainingBalance : 0);
+            }
+            document.getElementById('sav-member').addEventListener('change', updateSavingsPreview);
+
+            document.getElementById('savings-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+                const memberId = document.getElementById('sav-member').value;
+                const type = document.getElementById('sav-type').value;
+                const amount = Number(document.getElementById('sav-amount').value);
+                const m = db.members.find(x => x.id === memberId);
+                if (!m || amount <= 0) return;
+
+                const actionCat = type === 'DEPOSIT' ? 'SAVINGS_DEPOSIT' : 'SAVINGS_WITHDRAW';
+                if (hasDuplicateSameDayAction(m.id, db.activeDate, actionCat)) {
+                    return toast('একই দিনে একাধিকবার নিষিদ্ধ', `${m.name}-এর ${db.activeDate} তারিখে ইতিমধ্যে এই লেনদেন হয়েছে। পুনরায় দিতে হলে ক্যাশবুক থেকে আগের এন্ট্রি ডিলেট/এডিট করুন।`, 'error');
+                }
+
+                const c = db.centers.find(x => x.id === m.centerId);
+                const cLabel = c ? `কেন্দ্র #${c.serial}` : '';
+
+                if (type === 'DEPOSIT') {
+                    m.savingsBalance = (Number(m.savingsBalance) || 0) + amount;
+                    db.transactions.push({
+                        id: 'TX_' + Date.now() + '_SD',
+                        date: db.activeDate,
+                        category: 'SAVINGS_DEPOSIT',
+                        memberId: m.id,
+                        description: `সঞ্চয় আদায় — ${m.name} (${cLabel})`,
+                        savIn: amount, loanIn: 0, income: 0,
+                        savOut: 0, loanOut: 0, expense: 0
+                    });
+                    saveDb();
+                    document.getElementById('sav-amount').value = '';
+                    renderAll();
+                    toast('সঞ্চয় জমা', `${m.name}-এর সঞ্চয়ে ${money(amount)} জমা হয়েছে।`);
+                } else {
+                    const curSav = Number(m.savingsBalance) || 0;
+                    const loan = getActiveLoan(m.id);
+                    if (amount > curSav) return toast('অপর্যাপ্ত সঞ্চয়', `বর্তমান সঞ্চয় ${money(curSav)}।`, 'error');
+                    if (loan && loan.remainingBalance > 0 && amount >= curSav) {
+                        return toast('উত্তোলন নিষিদ্ধ', 'চলমান ঋণ থাকায় সম্পূর্ণ সঞ্চয় উত্তোলন করা যাবে না।', 'error');
+                    }
+                    m.savingsBalance = curSav - amount;
+                    db.transactions.push({
+                        id: 'TX_' + Date.now() + '_SW',
+                        date: db.activeDate,
+                        category: 'SAVINGS_WITHDRAW',
+                        memberId: m.id,
+                        description: `সঞ্চয় উত্তোলন — ${m.name} (${cLabel})`,
+                        savIn: 0, loanIn: 0, income: 0,
+                        savOut: amount, loanOut: 0, expense: 0
+                    });
+                    evaluateAutoCancel(m);
+                    saveDb();
+                    document.getElementById('sav-amount').value = '';
+                    renderAll();
+                    toast('সঞ্চয় উত্তোলন', `${m.name}-কে ${money(amount)} সঞ্চয় ফেরত দেওয়া হয়েছে।`);
+                }
+            });
+
+            // 5. Loan Disbursement & Collection
+            function updateLoanMemberSavingsInfo() {
+                const id = document.getElementById('loan-member').value;
+                const m = db.members.find(x => x.id === id);
+                const sav = m ? (Number(m.savingsBalance) || 0) : 0;
+                const elAmt = document.getElementById('loan-mem-savings');
+                const elBadge = document.getElementById('loan-mem-sav-status');
+                const btnSub = document.querySelector('#loan-disburse-form button[type="submit"]');
+
+                elAmt.textContent = money(sav);
+                if (sav > 0) {
+                    elBadge.textContent = 'ঋণের জন্য যোগ্য';
+                    elBadge.className = 'badge badge-active';
+                    if (btnSub) btnSub.disabled = false;
+                } else {
+                    elBadge.textContent = 'সঞ্চয় নেই (অযোগ্য)';
+                    elBadge.className = 'badge badge-cancelled';
+                    if (btnSub) btnSub.disabled = true;
+                }
+            }
+            document.getElementById('loan-member').addEventListener('change', updateLoanMemberSavingsInfo);
+
+            function updateLoanCalc() {
+                const amt = Number(document.getElementById('loan-amount').value) || 0;
+                const months = Number(db.settings.loanMonths) || 10;
+                const per100 = Number(db.settings.payablePer100) || 120;
+                const insPct = Number(db.settings.insurancePct) || 1;
+                document.getElementById('lbl-ins-pct').textContent = insPct;
+                document.getElementById('lbl-loan-months').textContent = months;
+
+                const ins = (amt * insPct) / 100;
+                const total = (amt * per100) / 100;
+                const monthly = months > 0 ? total / months : 0;
+                document.getElementById('loan-calc-ins').textContent = money(ins);
+                document.getElementById('loan-calc-total').textContent = money(total);
+                document.getElementById('loan-calc-monthly').textContent = money(monthly);
+            }
+            document.getElementById('loan-amount').addEventListener('input', updateLoanCalc);
+
+            document.getElementById('loan-sector').addEventListener('change', function () {
+                const box = document.getElementById('loan-custom-sector-box');
+                const inp = document.getElementById('loan-custom-sector');
+                if (this.value === 'CUSTOM') {
+                    box.classList.remove('hidden');
+                    inp.required = true;
+                } else {
+                    box.classList.add('hidden');
+                    inp.required = false;
+                }
+            });
+
+            document.getElementById('loan-disburse-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+                const memberId = document.getElementById('loan-member').value;
+                const m = db.members.find(x => x.id === memberId);
+                const principal = Number(document.getElementById('loan-amount').value);
+                if (!m || principal <= 0) return;
+
+                const curSav = Number(m.savingsBalance) || 0;
+                if (curSav <= 0) {
+                    return toast('সঞ্চয় নেই', `${m.name}-এর কোনো সঞ্চয় জমা নেই। সঞ্চয় ছাড়া ঋণ বিতরণ করা যাবে না।`, 'error');
+                }
+
+                if (getActiveLoan(m.id)) {
+                    return toast('চলমান ঋণ আছে', 'একজন সদস্যের একটি ঋণ চলমান থাকা অবস্থায় নতুন ঋণ দেওয়া যাবে না।', 'error');
+                }
+
+                const secSel = document.getElementById('loan-sector').value;
+                const sector = secSel === 'CUSTOM' ? document.getElementById('loan-custom-sector').value.trim() : secSel;
+                if (!sector) return toast('খাত প্রয়োজন', 'ঋণের খাত বা প্রকল্প উল্লেখ করুন।', 'error');
+
+                const months = Number(db.settings.loanMonths) || 10;
+                const per100 = Number(db.settings.payablePer100) || 120;
+                const insPct = Number(db.settings.insurancePct) || 1;
+
+                const ins = Number(((principal * insPct) / 100).toFixed(2));
+                const totalPayable = Number(((principal * per100) / 100).toFixed(2));
+                const monthlyTarget = Number((totalPayable / months).toFixed(2));
+                const loanId = 'LN_' + Date.now();
+                const c = db.centers.find(x => x.id === m.centerId);
+                const cLabel = c ? `কেন্দ্র #${c.serial}` : '';
+
+                db.loans.push({
+                    id: loanId,
+                    memberId: m.id,
+                    sector,
+                    principal,
+                    totalPayable,
+                    paidAmount: 0,
+                    remainingBalance: totalPayable,
+                    monthlyTarget,
+                    status: 'ACTIVE',
+                    disbursedDate: db.activeDate,
+                    completedDate: null
+                });
+
+                db.transactions.push({
+                    id: 'TX_' + Date.now() + '_LD',
+                    date: db.activeDate,
+                    category: 'LOAN_DISBURSE',
+                    memberId: m.id,
+                    loanId,
+                    description: `ঋণ বিতরণ [${sector}] — ${m.name} (${cLabel})`,
+                    savIn: 0, loanIn: 0, income: 0,
+                    savOut: 0, loanOut: principal, expense: 0
+                });
+
+                if (ins > 0) {
+                    db.transactions.push({
+                        id: 'TX_' + Date.now() + '_LI',
+                        date: db.activeDate,
+                        category: 'LOAN_INSURANCE',
+                        ledgerHead: 'LOAN_INSURANCE',
+                        memberId: m.id,
+                        loanId,
+                        description: `ঋণ বীমা (${insPct}%) [${sector}] — ${m.name}`,
+                        savIn: 0, loanIn: 0, income: ins,
+                        savOut: 0, loanOut: 0, expense: 0
+                    });
+                }
+
+                saveDb();
+                document.getElementById('loan-amount').value = '';
+                document.getElementById('loan-custom-sector').value = '';
+                document.getElementById('loan-custom-sector-box').classList.add('hidden');
+                updateLoanCalc();
+                renderAll();
+                toast('ঋণ বিতরণ সম্পন্ন', `${m.name}-কে "${sector}" খাতে ${money(principal)} ঋণ দেওয়া হয়েছে।`);
+            });
+
+            document.getElementById('loan-collect-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+                const loanId = document.getElementById('collect-loan-select').value;
+                const amt = Number(document.getElementById('collect-loan-amount').value);
+                const loan = db.loans.find(l => l.id === loanId && l.status === 'ACTIVE');
+                if (!loan || amt <= 0) return;
+
+                const m = db.members.find(x => x.id === loan.memberId);
+                if (!m) return;
+
+                if (hasDuplicateSameDayAction(m.id, db.activeDate, 'LOAN_COLLECT')) {
+                    return toast('একই দিনে একাধিকবার নিষিদ্ধ', `${m.name}-এর ${db.activeDate} তারিখে ইতিমধ্যে ঋণ কিস্তি আদায় হয়েছে। পুনরায় দিতে হলে ক্যাশবুক থেকে আগের এন্ট্রি ডিলেট/এডিট করুন।`, 'error');
+                }
+
+                const collect = Math.min(amt, Number(loan.remainingBalance) || 0);
+                loan.paidAmount = Number(((Number(loan.paidAmount) || 0) + collect).toFixed(2));
+                loan.remainingBalance = Number(Math.max(0, (Number(loan.totalPayable) || 0) - loan.paidAmount).toFixed(2));
+
+                let principalPart = 0;
+                let interestPart = 0;
+                if (loan.remainingBalance <= 0.005) {
+                    const prevPrincipalPaid = db.transactions
+                        .filter(t => t.loanId === loan.id && t.category === 'LOAN_COLLECT')
+                        .reduce((sum, t) => sum + getLoanCollectSplit(t).principal, 0);
+                    principalPart = Number(Math.max(0, Number(loan.principal) - prevPrincipalPaid).toFixed(2));
+                    interestPart = Number(Math.max(0, collect - principalPart).toFixed(2));
+                } else {
+                    principalPart = Number(((collect * Number(loan.principal)) / Number(loan.totalPayable)).toFixed(2));
+                    interestPart = Number((collect - principalPart).toFixed(2));
+                }
+
+                const c = db.centers.find(x => x.id === m.centerId);
+                const cLabel = c ? `কেন্দ্র #${c.serial}` : '';
+
+                db.transactions.push({
+                    id: 'TX_' + Date.now() + '_LC',
+                    date: db.activeDate,
+                    category: 'LOAN_COLLECT',
+                    memberId: m.id,
+                    loanId: loan.id,
+                    description: `ঋণ কিস্তি আদায় [${loan.sector}] — ${m.name} (${cLabel})`,
+                    savIn: 0,
+                    loanIn: collect,
+                    loanPrincipalIn: principalPart,
+                    loanInterestIn: interestPart,
+                    income: 0,
+                    savOut: 0, loanOut: 0, expense: 0
+                });
+
+                if (loan.remainingBalance <= 0.005) {
+                    loan.remainingBalance = 0;
+                    loan.status = 'PAID';
+                    loan.completedDate = db.activeDate;
+                    evaluateAutoCancel(m);
+                }
+
+                saveDb();
+                document.getElementById('collect-loan-amount').value = '';
+                renderAll();
+                toast('ঋণ কিস্তি আদায়', `${m.name}-এর কিস্তি ${money(collect)} (আসল: ${money(principalPart)}, সুদ: ${money(interestPart)}) জমা হয়েছে।`);
+            });
+
+            // 6. Cashbook Manual Income / Expense & Set Cash to 0
+            document.getElementById('ie-type').addEventListener('change', function () {
+                const head = document.getElementById('ie-head');
+                head.value = this.value === 'INCOME' ? 'OTHER_INCOME' : 'EXPENSE_OTHER';
+            });
+
+            document.getElementById('ie-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+                const type = document.getElementById('ie-type').value;
+                const head = document.getElementById('ie-head').value;
+                const amount = Number(document.getElementById('ie-amount').value);
+                const note = document.getElementById('ie-note').value.trim();
+                if (amount <= 0 || !note) return;
+
+                const isIncome = type === 'INCOME';
+                db.transactions.push({
+                    id: 'TX_' + Date.now() + '_IE',
+                    date: db.activeDate,
+                    category: isIncome ? 'MANUAL_INCOME' : 'MANUAL_EXPENSE',
+                    ledgerHead: isIncome ? 'OTHER_INCOME' : (head.startsWith('EXPENSE') ? head : 'EXPENSE_OTHER'),
+                    memberId: null,
+                    description: note,
+                    savIn: 0, loanIn: 0, income: isIncome ? amount : 0,
+                    savOut: 0, loanOut: 0, expense: isIncome ? 0 : amount
+                });
+
+                saveDb();
+                this.reset();
+                renderAll();
+                toast('এন্ট্রি সংরক্ষিত', `${isIncome ? 'আয়' : 'ব্যয়'} বাবদ ${money(amount)} যুক্ত হয়েছে।`);
+            });
+
+            document.getElementById('btn-zero-cash').addEventListener('click', function () {
+                if (!checkDayOpen()) return;
+                const cash = getCashInHand();
+                if (Math.abs(cash) < 0.005) {
+                    return toast('হাতে নগদ ০ আছে', 'বর্তমানে হাতে নগদ ব্যালেন্স শূন্য রয়েছে।');
+                }
+                if (cash > 0) {
+                    db.transactions.push({
+                        id: 'TX_' + Date.now() + '_ZC',
+                        date: db.activeDate,
+                        category: 'CASH_ADJUST',
+                        ledgerHead: 'EXPENSE_OTHER',
+                        memberId: null,
+                        description: `হাতে নগদ ০ সমন্বয় / জমা প্রদান (${money(cash)})`,
+                        savIn: 0, loanIn: 0, income: 0,
+                        savOut: 0, loanOut: 0, expense: cash
+                    });
+                } else {
+                    const abs = Math.abs(cash);
+                    db.transactions.push({
+                        id: 'TX_' + Date.now() + '_ZC',
+                        date: db.activeDate,
+                        category: 'CASH_ADJUST',
+                        ledgerHead: 'OTHER_INCOME',
+                        memberId: null,
+                        description: `হাতে নগদ ০ সমন্বয় (${money(abs)})`,
+                        savIn: 0, loanIn: 0, income: abs,
+                        savOut: 0, loanOut: 0, expense: 0
+                    });
+                }
+                saveDb();
+                renderAll();
+                toast('হাতে নগদ ০ করা হয়েছে', 'ক্যাশবুকে হাতে নগদ ০.০০ করা হয়েছে (Undo সম্ভব)।');
+            });
+
+            // 7. Delete & Undo System (Enforces date-specific lock & editing on the entry's own date)
+            function pushUndo(type, label, data, entryDate = db.activeDate) {
+                db.deletedItems.unshift({
+                    binId: 'BIN_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                    type,
+                    label,
+                    entryDate,
+                    deletedAt: new Date().toLocaleString('bn-BD'),
+                    data
+                });
+            }
+
+            function reverseTxEffect(tx) {
+                if (!tx) return;
+                if (tx.memberId) {
+                    const m = db.members.find(x => x.id === tx.memberId);
+                    if (m) {
+                        if ((Number(tx.savIn) || 0) > 0) {
+                            m.savingsBalance = Math.max(0, (Number(m.savingsBalance) || 0) - Number(tx.savIn));
+                        }
+                        if ((Number(tx.savOut) || 0) > 0) {
+                            m.savingsBalance = (Number(m.savingsBalance) || 0) + Number(tx.savOut);
+                            if (m.status === 'CANCELLED') {
+                                m.status = 'ACTIVE';
+                                m.cancelReason = '';
+                            }
+                        }
+                    }
+                }
+                if (tx.loanId) {
+                    const lIdx = db.loans.findIndex(l => l.id === tx.loanId);
+                    if (lIdx !== -1) {
+                        const loan = db.loans[lIdx];
+                        if (tx.category === 'LOAN_DISBURSE') {
+                            db.loans.splice(lIdx, 1);
+                        } else if (tx.category === 'LOAN_COLLECT' && (Number(tx.loanIn) || 0) > 0) {
+                            loan.paidAmount = Math.max(0, (Number(loan.paidAmount) || 0) - Number(tx.loanIn));
+                            loan.remainingBalance = Math.max(0, Number(loan.totalPayable) - loan.paidAmount);
+                            loan.status = 'ACTIVE';
+                            loan.completedDate = null;
+                            const m = db.members.find(x => x.id === loan.memberId);
+                            if (m && m.status === 'CANCELLED') {
+                                m.status = 'ACTIVE';
+                                m.cancelReason = '';
+                            }
+                        }
+                    }
+                }
+            }
+
+            function restoreTxEffect(tx) {
+                if (!tx) return;
+                if (tx.memberId) {
+                    const m = db.members.find(x => x.id === tx.memberId);
+                    if (m) {
+                        if ((Number(tx.savIn) || 0) > 0) {
+                            m.savingsBalance = (Number(m.savingsBalance) || 0) + Number(tx.savIn);
+                        }
+                        if ((Number(tx.savOut) || 0) > 0) {
+                            m.savingsBalance = Math.max(0, (Number(m.savingsBalance) || 0) - Number(tx.savOut));
+                            evaluateAutoCancel(m);
+                        }
+                    }
+                }
+                if (tx.loanId && tx.category === 'LOAN_COLLECT' && (Number(tx.loanIn) || 0) > 0) {
+                    const loan = db.loans.find(l => l.id === tx.loanId);
+                    if (loan) {
+                        loan.paidAmount = (Number(loan.paidAmount) || 0) + Number(tx.loanIn);
+                        loan.remainingBalance = Math.max(0, Number(loan.totalPayable) - loan.paidAmount);
+                        if (loan.remainingBalance <= 0.005) {
+                            loan.remainingBalance = 0;
+                            loan.status = 'PAID';
+                            loan.completedDate = tx.date;
+                            const m = db.members.find(x => x.id === loan.memberId);
+                            evaluateAutoCancel(m);
+                        }
+                    }
+                }
+            }
+
+            window.deleteTx = function (txId) {
+                const idx = db.transactions.findIndex(t => t.id === txId);
+                if (idx === -1) return;
+                const tx = db.transactions[idx];
+                const txDate = tx.date || db.activeDate;
+
+                if (isDayClosed(txDate)) {
+                    return toast('দিন/মাস ক্লোজ লক', `${txDate} তারিখ বা মাস ক্লোজ করা আছে। ডিলেট করতে হলে সেই নির্দিষ্ট তারিখে গিয়ে লক খুলে ডিলেট করুন।`, 'error');
+                }
+                if (db.activeDate !== txDate) {
+                    return toast('নির্দিষ্ট তারিখে যান', `এই এন্ট্রিটি ${txDate} তারিখের। ডিলেট বা সংশোধন করতে উপরে তারিখ ${txDate} নির্বাচন করুন।`, 'warning');
+                }
+
+                if (tx.category === 'LOAN_DISBURSE' && tx.loanId) {
+                    const loan = db.loans.find(l => l.id === tx.loanId);
+                    const linkedTxs = db.transactions.filter(t => t.loanId === tx.loanId);
+                    pushUndo('LOAN', tx.description, { loan: loan ? { ...loan } : null, txs: linkedTxs }, txDate);
+                    db.loans = db.loans.filter(l => l.id !== tx.loanId);
+                    db.transactions = db.transactions.filter(t => t.loanId !== tx.loanId);
+                } else {
+                    pushUndo('TX', `${txDate}: ${tx.description}`, { tx: { ...tx } }, txDate);
+                    reverseTxEffect(tx);
+                    db.transactions.splice(idx, 1);
+                }
+
+                saveDb();
+                renderAll();
+                toast('এন্ট্রি ডিলেট হয়েছে', `${txDate} তারিখের এন্ট্রি মুছে ফেলা হয়েছে। প্রয়োজনে Undo করতে পারবেন।`, 'warning');
+            };
+
+            window.deleteCenter = function (centerId) {
+                if (!checkDayOpen()) return;
+                const idx = db.centers.findIndex(c => c.id === centerId);
+                if (idx === -1) return;
+                const c = db.centers[idx];
+
+                const centerMembers = db.members.filter(m => m.centerId === centerId);
+                const mIds = new Set(centerMembers.map(m => m.id));
+                const centerLoans = db.loans.filter(l => mIds.has(l.memberId));
+                const lIds = new Set(centerLoans.map(l => l.id));
+                const centerTxs = db.transactions.filter(t => mIds.has(t.memberId) || lIds.has(t.loanId));
+
+                if (centerMembers.length > 0 || centerTxs.length > 0 || centerLoans.length > 0) {
+                    return toast('কেন্দ্র ডিলেট নিষিদ্ধ', `কেন্দ্র #${c.serial} (${c.name})-এ সদস্য বা লেনদেন থাকায় কেন্দ্র বাতিল বা ডিলেট করা যাবে না।`, 'error');
+                }
+
+                pushUndo('CENTER', `কেন্দ্র #${c.serial} — ${c.name}`, { center: c, members: [], loans: [], txs: [] }, db.activeDate);
+                db.centers.splice(idx, 1);
+                saveDb();
+                renderAll();
+                toast('কেন্দ্র ডিলেট', `কেন্দ্র #${c.serial} মুছে ফেলা হয়েছে।`, 'warning');
+            };
+
+            window.deleteMember = function (memberId) {
+                if (!checkDayOpen()) return;
+                const idx = db.members.findIndex(m => m.id === memberId);
+                if (idx === -1) return;
+                const m = db.members[idx];
+                const lns = db.loans.filter(l => l.memberId === memberId);
+                const lIds = new Set(lns.map(l => l.id));
+                const txs = db.transactions.filter(t => t.memberId === memberId || lIds.has(t.loanId));
+
+                pushUndo('MEMBER', `সদস্য: ${m.name} (NID: ${m.nid})`, { member: m, loans: lns, txs }, db.activeDate);
+                db.members.splice(idx, 1);
+                db.loans = db.loans.filter(l => l.memberId !== memberId);
+                db.transactions = db.transactions.filter(t => t.memberId !== memberId && !lIds.has(t.loanId));
+                saveDb();
+                renderAll();
+                toast('সদস্য ডিলেট', `${m.name}-কে তালিকা থেকে মুছে ফেলা হয়েছে।`, 'warning');
+            };
+
+            window.deleteLoan = function (loanId) {
+                if (!checkDayOpen()) return;
+                const idx = db.loans.findIndex(l => l.id === loanId);
+                if (idx === -1) return;
+                const loan = db.loans[idx];
+                if (isDayClosed(loan.disbursedDate)) {
+                    return toast('দিন/মাস ক্লোজ লক', `${loan.disbursedDate} তারিখ বা মাস ক্লোজ করা আছে। সেই তারিখে গিয়ে লক খুলে ডিলেট করুন।`, 'error');
+                }
+                const m = db.members.find(x => x.id === loan.memberId);
+                const txs = db.transactions.filter(t => t.loanId === loanId);
+
+                pushUndo('LOAN', `ঋণ [${loan.sector}] — ${m ? m.name : ''} (${money(loan.principal)})`, { loan, txs }, loan.disbursedDate || db.activeDate);
+                db.loans.splice(idx, 1);
+                db.transactions = db.transactions.filter(t => t.loanId !== loanId);
+                saveDb();
+                renderAll();
+                toast('ঋণ ডিলেট', 'ঋণ ও সংশ্লিষ্ট লেনদেন মুছে ফেলা হয়েছে।', 'warning');
+            };
+
+            window.undoItem = function (binId) {
+                const idx = db.deletedItems.findIndex(b => b.binId === binId);
+                if (idx === -1) return;
+                const item = db.deletedItems[idx];
+                const targetDate = item.entryDate || db.activeDate;
+
+                if (isDayClosed(targetDate)) {
+                    return toast('দিন/মাস ক্লোজ লক', `${targetDate} তারিখ বা মাস ক্লোজ করা আছে। Undo করতে হলে সেই নির্দিষ্ট তারিখে গিয়ে লক খুলে Undo করুন।`, 'error');
+                }
+                if (db.activeDate !== targetDate) {
+                    return toast('নির্দিষ্ট তারিখে যান', `এই আইটেমটি ${targetDate} তারিখের। Undo করতে উপরে তারিখ ${targetDate} নির্বাচন করুন।`, 'warning');
+                }
+
+                const d = item.data;
+                if (item.type === 'CENTER') {
+                    if (!db.centers.some(c => c.id === d.center.id)) db.centers.push(d.center);
+                    (d.members || []).forEach(m => { if (!db.members.some(x => x.id === m.id)) db.members.push(m); });
+                    (d.loans || []).forEach(l => { if (!db.loans.some(x => x.id === l.id)) db.loans.push(l); });
+                    (d.txs || []).forEach(t => { if (!db.transactions.some(x => x.id === t.id)) db.transactions.push(t); });
+                } else if (item.type === 'MEMBER') {
+                    if (!db.members.some(m => m.id === d.member.id)) db.members.push(d.member);
+                    (d.loans || []).forEach(l => { if (!db.loans.some(x => x.id === l.id)) db.loans.push(l); });
+                    (d.txs || []).forEach(t => { if (!db.transactions.some(x => x.id === t.id)) db.transactions.push(t); });
+                } else if (item.type === 'LOAN') {
+                    if (d.loan && !db.loans.some(l => l.id === d.loan.id)) db.loans.push(d.loan);
+                    (d.txs || []).forEach(t => { if (!db.transactions.some(x => x.id === t.id)) db.transactions.push(t); });
+                } else if (item.type === 'TX') {
+                    if (d.tx && !db.transactions.some(t => t.id === d.tx.id)) {
+                        db.transactions.push(d.tx);
+                        restoreTxEffect(d.tx);
+                    }
+                }
+
+                db.deletedItems.splice(idx, 1);
+                saveDb();
+                renderAll();
+                toast('Undo সম্পন্ন', `"${item.label}" পুনরুদ্ধার করা হয়েছে।`);
+            };
+
+            document.getElementById('btn-quick-undo').addEventListener('click', function () {
+                const latest = db.deletedItems.find(x => x.type === 'TX' || x.type === 'LOAN');
+                if (!latest) return toast('Undo করার কিছু নেই', 'সাম্প্রতিক কোনো ডিলেটকৃত লেনদেন নেই।', 'warning');
+                window.undoItem(latest.binId);
+            });
+
+            // 8. Registers, Settings, Password & Backup
+            document.querySelectorAll('.reg-tab-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    activeReg = this.dataset.reg;
+                    document.querySelectorAll('.reg-tab-btn').forEach(b => {
+                        b.classList.remove('btn-primary');
+                        b.classList.add('btn-outline');
+                    });
+                    this.classList.remove('btn-outline');
+                    this.classList.add('btn-primary');
+                    renderRegisters();
+                });
+            });
+
+            document.getElementById('settings-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!checkDayOpen()) return;
+                db.settings.somitiName = document.getElementById('set-name').value.trim() || 'সুপার ইলেভেন সমবায় সমিতি';
+                db.settings.maxMembersPerCenter = Math.max(1, Number(document.getElementById('set-max-mem').value) || 20);
+                db.settings.admissionFee = Math.max(0, Number(document.getElementById('set-adm-fee').value) || 0);
+                db.settings.passbookFee = Math.max(0, Number(document.getElementById('set-pb-fee').value) || 0);
+                db.settings.loanMonths = Math.max(1, Number(document.getElementById('set-loan-months').value) || 10);
+                db.settings.payablePer100 = Math.max(100, Number(document.getElementById('set-payable-100').value) || 120);
+                db.settings.insurancePct = Math.max(0, Number(document.getElementById('set-ins-pct').value) || 0);
+                db.settings.gsheetUrl = document.getElementById('set-gsheet-url').value.trim();
+                saveDb();
+                renderAll();
+                toast('সেটিংস সংরক্ষিত', 'সমিতির নীতিমালা আপডেট হয়েছে।');
+            });
+
+            document.getElementById('password-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const oldP = document.getElementById('pass-old').value.trim();
+                const newP = document.getElementById('pass-new').value.trim();
+                const confP = document.getElementById('pass-confirm').value.trim();
+                if (oldP !== String(db.settings.password || '1234')) {
+                    return toast('ভুল পাসওয়ার্ড', 'বর্তমান পাসওয়ার্ড সঠিক নয়।', 'error');
+                }
+                if (newP !== confP) {
+                    return toast('মেলেনি', 'নতুন পাসওয়ার্ড দুটি এক হতে হবে।', 'error');
+                }
+                db.settings.password = newP;
+                saveDb();
+                this.reset();
+                toast('পাসওয়ার্ড পরিবর্তিত', 'নতুন পাসওয়ার্ড সেট করা হয়েছে।');
+            });
+
+            document.getElementById('btn-export-json').addEventListener('click', function () {
+                const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `Super11_Somiti_Backup_${db.activeDate}.json`;
+                a.click();
+                toast('ডাউনলোড সম্পন্ন', 'JSON ব্যাকআপ ফাইল ডাউনলোড হয়েছে।');
+            });
+
+            document.getElementById('import-json-file').addEventListener('change', function (e) {
+                const f = e.target.files[0];
+                if (!f) return;
+                const r = new FileReader();
+                r.onload = function (ev) {
+                    try {
+                        const p = JSON.parse(ev.target.result);
+                        const d = defaultDb();
+                        db = {
+                            settings: { ...d.settings, ...(p.settings || {}) },
+                            activeDate: p.activeDate || d.activeDate,
+                            closedDates: p.closedDates || {},
+                            workers: Array.isArray(p.workers) ? p.workers : [],
+                            centers: Array.isArray(p.centers) ? p.centers : [],
+                            members: Array.isArray(p.members) ? p.members : [],
+                            loans: Array.isArray(p.loans) ? p.loans : [],
+                            transactions: Array.isArray(p.transactions) ? p.transactions : [],
+                            deletedItems: Array.isArray(p.deletedItems) ? p.deletedItems : []
+                        };
+                        saveDb();
+                        renderAll();
+                        toast('রিস্টোর সফল', 'ব্যাকআপ ডেটা লোড করা হয়েছে।');
+                    } catch (err) {
+                        toast('ত্রুটি', 'সঠিক JSON ফাইল নির্বাচন করুন।', 'error');
+                    }
+                };
+                r.readAsText(f);
+                e.target.value = '';
+            });
+
+            document.getElementById('btn-gsheet-push').addEventListener('click', async function () {
+                const url = document.getElementById('set-gsheet-url').value.trim();
+                if (!url) return toast('URL দিন', 'আগে Google Script URL লিখুন।', 'error');
+                db.settings.gsheetUrl = url;
+                saveDb();
+                try {
+                    await fetch(url, {
+                        method: 'POST', mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'BACKUP', payload: db })
+                    });
+                    toast('সিঙ্ক পাঠানো হয়েছে', 'Google Sheet-এ ব্যাকআপ রিকোয়েস্ট পাঠানো হয়েছে।');
+                } catch (err) {
+                    toast('ত্রুটি', 'সংযোগ ব্যর্থ হয়েছে।', 'error');
+                }
+            });
+
+            document.getElementById('btn-gsheet-pull').addEventListener('click', async function () {
+                const url = document.getElementById('set-gsheet-url').value.trim();
+                if (!url) return toast('URL দিন', 'আগে Google Script URL লিখুন।', 'error');
+                try {
+                    const res = await fetch(url);
+                    const data = await res.json();
+                    const p = data && data.payload ? data.payload : data;
+                    if (p && Array.isArray(p.members)) {
+                        const d = defaultDb();
+                        db = {
+                            settings: { ...d.settings, ...(p.settings || {}) },
+                            activeDate: p.activeDate || d.activeDate,
+                            closedDates: p.closedDates || {},
+                            workers: Array.isArray(p.workers) ? p.workers : [],
+                            centers: Array.isArray(p.centers) ? p.centers : [],
+                            members: Array.isArray(p.members) ? p.members : [],
+                            loans: Array.isArray(p.loans) ? p.loans : [],
+                            transactions: Array.isArray(p.transactions) ? p.transactions : [],
+                            deletedItems: Array.isArray(p.deletedItems) ? p.deletedItems : []
+                        };
+                        saveDb();
+                        renderAll();
+                        toast('রিস্টোর সফল', 'Google Sheet থেকে ডেটা আনা হয়েছে।');
+                    }
+                } catch (err) {
+                    toast('ত্রুটি', 'ডেটা আনা সম্ভব হয়নি।', 'error');
+                }
+            });
+
+            // Filters
+            document.getElementById('filter-center-by-worker').addEventListener('change', renderMis);
+            document.getElementById('filter-mem-center').addEventListener('change', renderMis);
+            document.getElementById('filter-mem-worker').addEventListener('change', renderMis);
+            document.getElementById('search-mem').addEventListener('input', renderMis);
+            document.getElementById('sched-filter-center').addEventListener('change', renderCollectionSchedule);
+            document.getElementById('sched-filter-worker').addEventListener('change', renderCollectionSchedule);
+            document.getElementById('sub-ledger-member').addEventListener('change', renderMemberSubsidiaryLedger);
+
+            document.getElementById('cb-filter-date').addEventListener('change', function () {
+                cbDateFilter = this.value;
+                renderCashbook();
+            });
+            document.getElementById('btn-cb-show-all').addEventListener('click', function () {
+                cbDateFilter = '';
+                document.getElementById('cb-filter-date').value = '';
+                renderCashbook();
+            });
+
+            document.getElementById('ledger-date-filter').addEventListener('change', function () {
+                ledgerDateFilter = this.value;
+                renderLedger();
+            });
+            document.getElementById('btn-ledger-all-dates').addEventListener('click', function () {
+                ledgerDateFilter = '';
+                document.getElementById('ledger-date-filter').value = '';
+                renderLedger();
+            });
+            document.getElementById('ledger-filter').addEventListener('change', renderLedger);
+
+            // Computations & Renderers
+            function getCashInHand() {
+                let c = 0;
+                for (const t of db.transactions) {
+                    c += (Number(t.savIn) || 0) + (Number(t.loanIn) || 0) + (Number(t.income) || 0);
+                    c -= (Number(t.savOut) || 0) + (Number(t.loanOut) || 0) + (Number(t.expense) || 0);
+                }
+                return c;
+            }
+
+            function renderHeader() {
+                document.getElementById('hdr-somiti-name').textContent = db.settings.somitiName;
+                document.getElementById('hdr-date-picker').value = db.activeDate;
+                const badge = document.getElementById('hdr-day-badge');
+                const btn = document.getElementById('btn-toggle-day');
+                const banner = document.getElementById('day-closed-notice');
+                const monthBtn = document.getElementById('btn-close-month');
+                const monthKey = String(db.activeDate || '').slice(0, 7);
+                const monthClosed = Boolean(monthKey && db.closedDates['MONTH_' + monthKey]);
+
+                monthBtn.textContent = monthClosed ? `${monthKey} খোলা` : 'মাস ক্লোজ';
+
+                if (isDayClosed(db.activeDate)) {
+                    badge.textContent = monthClosed ? `মাস ক্লোজ (${monthKey})` : 'দিন ক্লোজ (CLOSED)';
+                    badge.className = 'badge badge-closed';
+                    btn.textContent = 'দিন/মাস পুনরায় খুলুন';
+                    btn.className = 'btn btn-success btn-sm';
+                    banner.classList.remove('hidden');
+                } else {
+                    badge.textContent = 'দিন খোলা (OPEN)';
+                    badge.className = 'badge badge-open';
+                    btn.textContent = 'দিন ক্লোজ করুন';
+                    btn.className = 'btn btn-warning btn-sm';
+                    banner.classList.add('hidden');
+                }
+            }
+
+            function renderDashboard() {
+                let inc = 0, exp = 0, totPrin = 0, totInt = 0;
+                for (const t of db.transactions) {
+                    const split = getLoanCollectSplit(t);
+                    totPrin += split.principal;
+                    totInt += split.interest;
+                    inc += (Number(t.income) || 0) + split.interest;
+                    exp += Number(t.expense) || 0;
+                }
+                const sav = db.members.filter(m => m.status === 'ACTIVE').reduce((s, m) => s + (Number(m.savingsBalance) || 0), 0);
+                const loan = db.loans.filter(l => l.status === 'ACTIVE').reduce((s, l) => s + (Number(l.remainingBalance) || 0), 0);
+
+                document.getElementById('dash-cash').textContent = money(getCashInHand());
+                document.getElementById('dash-savings').textContent = money(sav);
+                document.getElementById('dash-loans').textContent = money(loan);
+                document.getElementById('dash-net-income').textContent = money(inc - exp);
+
+                document.getElementById('sum-workers').textContent = db.workers.length + ' জন';
+                document.getElementById('sum-centers').textContent = db.centers.length + ' টি';
+                document.getElementById('sum-active-members').textContent = db.members.filter(m => m.status === 'ACTIVE').length + ' জন';
+                document.getElementById('sum-cancelled-members').textContent = db.members.filter(m => m.status === 'CANCELLED').length + ' জন';
+                document.getElementById('sum-loan-split').textContent = `${money(totPrin)} + ${money(totInt)}`;
+                document.getElementById('sum-income').textContent = money(inc);
+                document.getElementById('sum-expense').textContent = money(exp);
+
+                const recent = [...db.transactions].slice(-7).reverse();
+                const tbody = document.getElementById('dash-recent-tbody');
+                if (recent.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="3" class="text-center" style="color:#64748b;">কোনো লেনদেন নেই</td></tr>`;
+                } else {
+                    tbody.innerHTML = recent.map(t => {
+                        const pos = (Number(t.savIn) + Number(t.loanIn) + Number(t.income)) > 0;
+                        const amt = pos ? (Number(t.savIn) + Number(t.loanIn) + Number(t.income)) : (Number(t.savOut) + Number(t.loanOut) + Number(t.expense));
+                        return `<tr>
+                            <td class="mono" style="font-size:12px;">${esc(t.date)}</td>
+                            <td>${esc(t.description)}</td>
+                            <td class="text-right mono" style="font-weight:700; color:${pos ? '#16a34a' : '#dc2626'};">${money(amt)}</td>
+                        </tr>`;
+                    }).join('');
+                }
+            }
+
+            function renderMis() {
+                updateAdmFeePreview();
+                const nextSer = db.centers.reduce((m, c) => Math.max(m, Number(c.serial) || 0), 0) + 1;
+                document.getElementById('center-auto-serial').value = '#' + nextSer;
+
+                const ctrWorkerSel = document.getElementById('center-worker');
+                const prevCtrW = ctrWorkerSel.value;
+                ctrWorkerSel.innerHTML = `<option value="">-- কর্মী নির্বাচন করুন --</option>` +
+                    db.workers.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
+                if (prevCtrW) ctrWorkerSel.value = prevCtrW;
+
+                const wList = document.getElementById('workers-list');
+                wList.innerHTML = db.workers.length === 0
+                    ? `<div style="font-size:12px; color:#64748b;">কোনো কর্মী যুক্ত নেই।</div>`
+                    : db.workers.map(w => {
+                        const cnt = db.centers.filter(c => c.workerId === w.id).length;
+                        return `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; background:#f8fafc; border:1px solid #e2e8f0; padding:6px 10px; border-radius:8px; font-size:12px;">
+                            <span><strong>${esc(w.name)}</strong> ${w.phone ? `(${esc(w.phone)})` : ''} • কেন্দ্র: ${cnt}টি</span>
+                            <div style="display:flex; gap:4px;" class="no-print">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="openEditWorker('${w.id}')">এডিট</button>
+                                <button type="button" class="btn btn-danger btn-sm" ${cnt > 0 ? 'disabled title="কেন্দ্র থাকায় ডিলেট হবে না"' : ''} onclick="deleteWorker('${w.id}')">মুছুন</button>
+                            </div>
+                        </div>`;
+                    }).join('');
+
+                const fCtrW = document.getElementById('filter-center-by-worker');
+                const curFCtrW = fCtrW.value || 'ALL';
+                fCtrW.innerHTML = `<option value="ALL">সকল কর্মী</option>` +
+                    db.workers.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
+                fCtrW.value = curFCtrW;
+
+                const maxCap = Number(db.settings.maxMembersPerCenter) || 20;
+                const filteredCenters = db.centers.filter(c => curFCtrW === 'ALL' || c.workerId === curFCtrW);
+                const cList = document.getElementById('centers-list');
+                cList.innerHTML = filteredCenters.length === 0
+                    ? `<div style="font-size:12px; color:#64748b;">কোনো কেন্দ্র নেই।</div>`
+                    : filteredCenters.map(c => {
+                        const memCnt = db.members.filter(m => m.centerId === c.id && m.status === 'ACTIVE').length;
+                        const allCenterMembers = db.members.filter(m => m.centerId === c.id);
+                        const mIds = new Set(allCenterMembers.map(m => m.id));
+                        const hasAnyTx = db.transactions.some(t => mIds.has(t.memberId)) || db.loans.some(l => mIds.has(l.memberId));
+                        const canDeleteCtr = allCenterMembers.length === 0 && !hasAnyTx;
+
+                        return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#f8fafc; border:1px solid #e2e8f0; padding:8px 10px; border-radius:10px; font-size:12px;">
+                            <div>
+                                <strong style="color:#0f766e;">#${c.serial} ${esc(c.name)}</strong> (${esc(c.meetingDay || '')}) • সক্রিয় সদস্য: ${memCnt}/${maxCap}
+                                <div style="color:#475569;">কর্মী: ${esc(getWorkerName(c.workerId))}</div>
+                            </div>
+                            <div style="display:flex; gap:4px;" class="no-print">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="openEditCenter('${c.id}')">সম্পাদনা</button>
+                                <button type="button" class="btn btn-danger btn-sm" ${!canDeleteCtr ? 'disabled title="লেনদেন বা সদস্য থাকায় ডিলেট হবে না"' : ''} onclick="deleteCenter('${c.id}')">ডিলেট</button>
+                            </div>
+                        </div>`;
+                    }).join('');
+
+                const memCtr = document.getElementById('mem-center');
+                const prevMemCtr = memCtr.value;
+                memCtr.innerHTML = db.centers.length === 0
+                    ? `<option value="">আগে কেন্দ্র তৈরি করুন</option>`
+                    : db.centers.map(c => `<option value="${c.id}">কেন্দ্র #${c.serial} — ${esc(c.name)}</option>`).join('');
+                if (prevMemCtr && db.centers.some(c => c.id === prevMemCtr)) memCtr.value = prevMemCtr;
+
+                const fMemCtr = document.getElementById('filter-mem-center');
+                const curFMemCtr = fMemCtr.value || 'ALL';
+                fMemCtr.innerHTML = `<option value="ALL">সকল কেন্দ্র</option>` +
+                    db.centers.map(c => `<option value="${c.id}">কেন্দ্র #${c.serial} — ${esc(c.name)}</option>`).join('');
+                fMemCtr.value = curFMemCtr;
+
+                const fMemW = document.getElementById('filter-mem-worker');
+                const curFMemW = fMemW.value || 'ALL';
+                fMemW.innerHTML = `<option value="ALL">সকল কর্মী</option>` +
+                    db.workers.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
+                fMemW.value = curFMemW;
+
+                const q = (document.getElementById('search-mem').value || '').trim().toLowerCase();
+                const activeMems = db.members.filter(m => {
+                    if (m.status !== 'ACTIVE') return false;
+                    if (curFMemCtr !== 'ALL' && m.centerId !== curFMemCtr) return false;
+                    if (curFMemW !== 'ALL') {
+                        const c = db.centers.find(x => x.id === m.centerId);
+                        if (!c || c.workerId !== curFMemW) return false;
+                    }
+                    if (!q) return true;
+                    return m.name.toLowerCase().includes(q) || m.nid.includes(q) || m.phone.includes(q);
+                });
+
+                const aTbody = document.getElementById('active-members-tbody');
+                aTbody.innerHTML = activeMems.length === 0
+                    ? `<tr><td colspan="7" class="text-center" style="color:#64748b;">কোনো সক্রিয় সদস্য পাওয়া যায়নি।</td></tr>`
+                    : activeMems.map(m => {
+                        const c = db.centers.find(x => x.id === m.centerId);
+                        const ln = getActiveLoan(m.id);
+                        const due = ln ? ln.remainingBalance : 0;
+                        return `<tr>
+                            <td>
+                                <strong>#${c ? c.serial : '-'} ${c ? esc(c.name) : ''}</strong>
+                                <div style="font-size:11px; color:#0f766e;">${c ? esc(getWorkerName(c.workerId)) : ''}</div>
+                            </td>
+                            <td class="mono">#${m.memberNo}</td>
+                            <td><strong>${esc(m.name)}</strong><div style="font-size:11px; color:#64748b;">${esc(m.guardian)}</div></td>
+                            <td class="mono" style="font-size:12px;">NID: ${esc(m.nid)}<br>ফোন: ${esc(m.phone)}</td>
+                            <td class="text-right mono" style="color:#1d4ed8; font-weight:700;">${money(m.savingsBalance)}</td>
+                            <td class="text-right mono" style="color:${due > 0 ? '#dc2626' : '#64748b'}; font-weight:700;">${money(due)}</td>
+                            <td class="text-center no-print">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="viewMemberLedger('${m.id}')">লেজার</button>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="openEditMember('${m.id}')">সম্পাদনা</button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="deleteMember('${m.id}')">ডিলেট</button>
+                            </td>
+                        </tr>`;
+                    }).join('');
+
+                const cancelledMems = db.members.filter(m => m.status === 'CANCELLED');
+                const cTbody = document.getElementById('cancelled-members-tbody');
+                cTbody.innerHTML = cancelledMems.length === 0
+                    ? `<tr><td colspan="6" class="text-center" style="color:#64748b;">কোনো বাতিলকৃত সদস্য নেই।</td></tr>`
+                    : cancelledMems.map(m => {
+                        const c = db.centers.find(x => x.id === m.centerId);
+                        return `<tr>
+                            <td>#${c ? c.serial : '-'} ${c ? esc(c.name) : ''}</td>
+                            <td><strong>${esc(m.name)}</strong></td>
+                            <td class="mono">${esc(m.nid)}</td>
+                            <td class="mono">${esc(m.phone)}</td>
+                            <td style="color:#dc2626; font-size:12px;">${esc(m.cancelReason)}</td>
+                            <td class="text-center no-print">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="viewMemberLedger('${m.id}')">লেনদেন লেজার</button>
+                                <button type="button" class="btn btn-success btn-sm" onclick="reinstateMember('${m.id}')">পুনঃভর্তি</button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="deleteMember('${m.id}')">ডিলেট</button>
+                            </td>
+                        </tr>`;
+                    }).join('');
+            }
+
+            function renderSavingsLoan() {
+                const activeMems = db.members.filter(m => m.status === 'ACTIVE');
+                const opts = activeMems.length === 0
+                    ? `<option value="">কোনো সক্রিয় সদস্য নেই</option>`
+                    : activeMems.map(m => {
+                        const c = db.centers.find(x => x.id === m.centerId);
+                        return `<option value="${m.id}">#${c ? c.serial : ''}-${m.memberNo} ${esc(m.name)} (সঞ্চয়: ${money(m.savingsBalance)})</option>`;
+                    }).join('');
+
+                const savSel = document.getElementById('sav-member');
+                const pSav = savSel.value;
+                savSel.innerHTML = opts;
+                if (pSav && activeMems.some(m => m.id === pSav)) savSel.value = pSav;
+                updateSavingsPreview();
+
+                const lnSel = document.getElementById('loan-member');
+                const pLn = lnSel.value;
+                lnSel.innerHTML = opts;
+                if (pLn && activeMems.some(m => m.id === pLn)) lnSel.value = pLn;
+                updateLoanMemberSavingsInfo();
+                updateLoanCalc();
+
+                const activeLoans = db.loans.filter(l => l.status === 'ACTIVE');
+                const colSel = document.getElementById('collect-loan-select');
+                const pCol = colSel.value;
+                colSel.innerHTML = activeLoans.length === 0
+                    ? `<option value="">কোনো চলমান ঋণ নেই</option>`
+                    : activeLoans.map(l => {
+                        const m = db.members.find(x => x.id === l.memberId);
+                        return `<option value="${l.id}">${m ? esc(m.name) : ''} [${esc(l.sector)}] — বকেয়া: ${money(l.remainingBalance)}</option>`;
+                    }).join('');
+                if (pCol && activeLoans.some(l => l.id === pCol)) colSel.value = pCol;
+
+                const tbody = document.getElementById('active-loans-tbody');
+                tbody.innerHTML = activeLoans.length === 0
+                    ? `<tr><td colspan="8" class="text-center" style="color:#64748b;">কোনো চলমান ঋণ নেই।</td></tr>`
+                    : activeLoans.map(l => {
+                        const m = db.members.find(x => x.id === l.memberId);
+                        return `<tr>
+                            <td><strong>${m ? esc(m.name) : ''}</strong></td>
+                            <td><span class="badge badge-info">${esc(l.sector)}</span></td>
+                            <td class="text-right mono">${money(l.principal)}</td>
+                            <td class="text-right mono">${money(l.totalPayable)}</td>
+                            <td class="text-right mono" style="color:#16a34a;">${money(l.paidAmount)}</td>
+                            <td class="text-right mono" style="color:#dc2626; font-weight:700;">${money(l.remainingBalance)}</td>
+                            <td class="text-right mono" style="color:#0f766e;">${money(l.monthlyTarget)}</td>
+                            <td class="text-center no-print"><button type="button" class="btn btn-danger btn-sm" onclick="deleteLoan('${l.id}')">ডিলেট</button></td>
+                        </tr>`;
+                    }).join('');
+            }
+
+            function renderCollectionSchedule() {
+                const fCtr = document.getElementById('sched-filter-center');
+                const curCtr = fCtr.value || 'ALL';
+                fCtr.innerHTML = `<option value="ALL">সকল কেন্দ্র</option>` +
+                    db.centers.map(c => `<option value="${c.id}">কেন্দ্র #${c.serial} — ${esc(c.name)}</option>`).join('');
+                fCtr.value = curCtr;
+
+                const fWrk = document.getElementById('sched-filter-worker');
+                const curWrk = fWrk.value || 'ALL';
+                fWrk.innerHTML = `<option value="ALL">সকল কর্মী</option>` +
+                    db.workers.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
+                fWrk.value = curWrk;
+
+                const list = db.members.filter(m => {
+                    if (m.status !== 'ACTIVE') return false;
+                    if (curCtr !== 'ALL' && m.centerId !== curCtr) return false;
+                    if (curWrk !== 'ALL') {
+                        const c = db.centers.find(x => x.id === m.centerId);
+                        if (!c || c.workerId !== curWrk) return false;
+                    }
+                    return true;
+                });
+
+                let totSav = 0, totDue = 0, totTarget = 0;
+                const tbody = document.getElementById('collection-schedule-tbody');
+
+                if (list.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="text-center" style="font-family:inherit; color:#64748b;">সূচিতে কোনো সক্রিয় সদস্য নেই।</td></tr>`;
+                } else {
+                    tbody.innerHTML = list.map(m => {
+                        const c = db.centers.find(x => x.id === m.centerId);
+                        const ln = getActiveLoan(m.id);
+                        const sav = Number(m.savingsBalance) || 0;
+                        const due = ln ? (Number(ln.remainingBalance) || 0) : 0;
+                        const target = ln ? (Number(ln.monthlyTarget) || 0) : 0;
+
+                        totSav += sav;
+                        totDue += due;
+                        totTarget += target;
+
+                        const doneSavToday = hasDuplicateSameDayAction(m.id, db.activeDate, 'SAVINGS_DEPOSIT');
+                        const doneLnToday = hasDuplicateSameDayAction(m.id, db.activeDate, 'LOAN_COLLECT');
+
+                        return `<tr>
+                            <td style="font-family:inherit;"><strong>#${c ? c.serial : '-'}-${m.memberNo}</strong> ${c ? esc(c.name) : ''}</td>
+                            <td style="font-family:inherit;"><strong>${esc(m.name)}</strong></td>
+                            <td class="text-right" style="color:#1d4ed8; font-weight:700;">${numFmt(sav)}</td>
+                            <td class="text-right" style="color:${due > 0 ? '#dc2626' : '#64748b'}; font-weight:700;">${numFmt(due)}</td>
+                            <td class="text-right" style="color:#0f766e;">${target > 0 ? numFmt(target) : '-'}</td>
+                            <td class="text-right no-print">${doneSavToday ? `<span class="badge badge-info">আজ জমা হয়েছে</span>` : `<input type="number" min="0" step="0.01" id="sch-sav-${m.id}" placeholder="0.00" style="width:92px; padding:4px 6px; font-size:12px;">`}</td>
+                            <td class="text-right no-print">${ln ? (doneLnToday ? `<span class="badge badge-info">আজ জমা হয়েছে</span>` : `<input type="number" min="0" step="0.01" max="${due}" id="sch-ln-${m.id}" value="${target > 0 ? Math.min(target, due).toFixed(2) : ''}" style="width:92px; padding:4px 6px; font-size:12px;">`) : `<span style="color:#94a3b8; font-size:11px;">ঋণ নেই</span>`}</td>
+                            <td class="text-center no-print"><button type="button" class="btn btn-success btn-sm" ${doneSavToday && (!ln || doneLnToday) ? 'disabled' : ''} onclick="submitScheduleRow('${m.id}')">জমা</button></td>
+                        </tr>`;
+                    }).join('');
+                }
+
+                const todayCol = db.transactions
+                    .filter(t => t.date === db.activeDate)
+                    .reduce((s, t) => s + (Number(t.savIn) || 0) + (Number(t.loanIn) || 0), 0);
+
+                document.getElementById('sched-tot-sav').textContent = money(totSav);
+                document.getElementById('sched-tot-due').textContent = money(totDue);
+                document.getElementById('sched-tot-target').textContent = money(totTarget);
+                document.getElementById('sched-today-col').textContent = money(todayCol);
+
+                document.getElementById('sched-ft-sav').textContent = numFmt(totSav);
+                document.getElementById('sched-ft-due').textContent = numFmt(totDue);
+                document.getElementById('sched-ft-target').textContent = numFmt(totTarget);
+            }
+
+            window.submitScheduleRow = function (memberId) {
+                if (!checkDayOpen()) return;
+                const m = db.members.find(x => x.id === memberId && x.status === 'ACTIVE');
+                if (!m) return;
+
+                const savInp = document.getElementById('sch-sav-' + memberId);
+                const lnInp = document.getElementById('sch-ln-' + memberId);
+                const savAmt = savInp ? (Number(savInp.value) || 0) : 0;
+                const lnAmt = lnInp ? (Number(lnInp.value) || 0) : 0;
+
+                if (savAmt <= 0 && lnAmt <= 0) {
+                    return toast('পরিমাণ দিন', 'সঞ্চয় বা ঋণ কিস্তির টাকার পরিমাণ লিখুন।', 'warning');
+                }
+
+                if (savAmt > 0 && hasDuplicateSameDayAction(m.id, db.activeDate, 'SAVINGS_DEPOSIT')) {
+                    return toast('একই দিনে একাধিকবার নিষিদ্ধ', `${m.name}-এর আজকের সঞ্চয় আদায় ইতিমধ্যে নেওয়া হয়েছে।`, 'error');
+                }
+                if (lnAmt > 0 && hasDuplicateSameDayAction(m.id, db.activeDate, 'LOAN_COLLECT')) {
+                    return toast('একই দিনে একাধিকবার নিষিদ্ধ', `${m.name}-এর আজকের ঋণ কিস্তি ইতিমধ্যে নেওয়া হয়েছে।`, 'error');
+                }
+
+                const c = db.centers.find(x => x.id === m.centerId);
+                const cLabel = c ? `কেন্দ্র #${c.serial}` : '';
+
+                if (savAmt > 0) {
+                    m.savingsBalance = (Number(m.savingsBalance) || 0) + savAmt;
+                    db.transactions.push({
+                        id: 'TX_' + Date.now() + '_SS',
+                        date: db.activeDate,
+                        category: 'SAVINGS_DEPOSIT',
+                        memberId: m.id,
+                        description: `সঞ্চয় আদায় (সূচি) — ${m.name} (${cLabel})`,
+                        savIn: savAmt, loanIn: 0, income: 0,
+                        savOut: 0, loanOut: 0, expense: 0
+                    });
+                }
+
+                if (lnAmt > 0) {
+                    const loan = getActiveLoan(m.id);
+                    if (loan) {
+                        const collect = Math.min(lnAmt, Number(loan.remainingBalance) || 0);
+                        loan.paidAmount = Number(((Number(loan.paidAmount) || 0) + collect).toFixed(2));
+                        loan.remainingBalance = Number(Math.max(0, (Number(loan.totalPayable) || 0) - loan.paidAmount).toFixed(2));
+
+                        let principalPart = 0, interestPart = 0;
+                        if (loan.remainingBalance <= 0.005) {
+                            const prevPrin = db.transactions
+                                .filter(t => t.loanId === loan.id && t.category === 'LOAN_COLLECT')
+                                .reduce((sum, t) => sum + getLoanCollectSplit(t).principal, 0);
+                            principalPart = Number(Math.max(0, Number(loan.principal) - prevPrin).toFixed(2));
+                            interestPart = Number(Math.max(0, collect - principalPart).toFixed(2));
+                        } else {
+                            principalPart = Number(((collect * Number(loan.principal)) / Number(loan.totalPayable)).toFixed(2));
+                            interestPart = Number((collect - principalPart).toFixed(2));
+                        }
+
+                        db.transactions.push({
+                            id: 'TX_' + Date.now() + '_SL',
+                            date: db.activeDate,
+                            category: 'LOAN_COLLECT',
+                            memberId: m.id,
+                            loanId: loan.id,
+                            description: `ঋণ কিস্তি আদায় (সূচি) [${loan.sector}] — ${m.name} (${cLabel})`,
+                            savIn: 0, loanIn: collect,
+                            loanPrincipalIn: principalPart, loanInterestIn: interestPart,
+                            income: 0, savOut: 0, loanOut: 0, expense: 0
+                        });
+
+                        if (loan.remainingBalance <= 0.005) {
+                            loan.remainingBalance = 0;
+                            loan.status = 'PAID';
+                            loan.completedDate = db.activeDate;
+                            evaluateAutoCancel(m);
+                        }
+                    }
+                }
+
+                saveDb();
+                renderAll();
+                toast('সূচি থেকে জমা সম্পন্ন', `${m.name}-এর আদায় ক্যাশবুকে যুক্ত হয়েছে।`);
+            };
+
+            function renderCashbook() {
+                const cbDateInp = document.getElementById('cb-filter-date');
+                if (!cbDateInp.value && cbDateFilter) cbDateInp.value = cbDateFilter;
+
+                const tbody = document.getElementById('cashbook-tbody');
+                let runCash = 0, tSavIn = 0, tLnPrin = 0, tLnInt = 0, tInc = 0, tSavOut = 0, tLnOut = 0, tExp = 0;
+
+                const rows = [];
+                for (const t of db.transactions) {
+                    const openBal = runCash;
+                    const sIn = Number(t.savIn) || 0;
+                    const split = getLoanCollectSplit(t);
+                    const lPrin = split.principal;
+                    const lInt = split.interest;
+                    const inc = Number(t.income) || 0;
+                    const sOut = Number(t.savOut) || 0;
+                    const lOut = Number(t.loanOut) || 0;
+                    const exp = Number(t.expense) || 0;
+
+                    runCash = openBal + (sIn + lPrin + lInt + inc) - (sOut + lOut + exp);
+
+                    if (!cbDateFilter || t.date === cbDateFilter) {
+                        tSavIn += sIn; tLnPrin += lPrin; tLnInt += lInt; tInc += inc;
+                        tSavOut += sOut; tLnOut += lOut; tExp += exp;
+                        rows.push({ t, openBal, sIn, lPrin, lInt, inc, sOut, lOut, exp, closeBal: runCash });
+                    }
+                }
+
+                if (rows.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="12" class="text-center" style="font-family:inherit; color:#64748b;">নির্বাচিত তারিখে ক্যাশবুকে কোনো এন্ট্রি নেই।</td></tr>`;
+                } else {
+                    tbody.innerHTML = rows.map(r => {
+                        const t = r.t;
+                        const locked = isDayClosed(t.date);
+                        return `<tr>
+                            <td>${esc(t.date)}</td>
+                            <td style="font-family:inherit;">${esc(t.description)}</td>
+                            <td class="text-right">${numFmt(r.openBal)}</td>
+                            <td class="text-right" style="color:#16a34a;">${r.sIn ? numFmt(r.sIn) : '-'}</td>
+                            <td class="text-right" style="color:#16a34a;">${r.lPrin ? numFmt(r.lPrin) : '-'}</td>
+                            <td class="text-right" style="color:#0f766e;">${r.lInt ? numFmt(r.lInt) : '-'}</td>
+                            <td class="text-right" style="color:#16a34a;">${r.inc ? numFmt(r.inc) : '-'}</td>
+                            <td class="text-right" style="color:#dc2626;">${r.sOut ? numFmt(r.sOut) : '-'}</td>
+                            <td class="text-right" style="color:#dc2626;">${r.lOut ? numFmt(r.lOut) : '-'}</td>
+                            <td class="text-right" style="color:#dc2626;">${r.exp ? numFmt(r.exp) : '-'}</td>
+                            <td class="text-right" style="font-weight:700; color:#0f766e;">${numFmt(r.closeBal)}</td>
+                            <td class="text-center no-print"><button type="button" class="btn btn-danger btn-sm" ${locked ? 'disabled title="দিন/মাস ক্লোজ লক"' : ''} onclick="deleteTx('${t.id}')">মুছুন</button></td>
+                        </tr>`;
+                    }).join('');
+                }
+
+                document.getElementById('cb-tot-savin').textContent = numFmt(tSavIn);
+                document.getElementById('cb-tot-loanprin').textContent = numFmt(tLnPrin);
+                document.getElementById('cb-tot-loanint').textContent = numFmt(tLnInt);
+                document.getElementById('cb-tot-inc').textContent = numFmt(tInc);
+                document.getElementById('cb-tot-savout').textContent = numFmt(tSavOut);
+                document.getElementById('cb-tot-loanout').textContent = numFmt(tLnOut);
+                document.getElementById('cb-tot-exp').textContent = numFmt(tExp);
+                document.getElementById('cb-tot-cash').textContent = numFmt(runCash);
+            }
+
+            function renderMemberSubsidiaryLedger() {
+                const sel = document.getElementById('sub-ledger-member');
+                const prev = sel.value;
+                if (db.members.length === 0) {
+                    sel.innerHTML = `<option value="">কোনো সদস্য নেই</option>`;
+                    document.getElementById('sub-ledger-summary').innerHTML = '';
+                    document.getElementById('sub-ledger-tbody').innerHTML = `<tr><td colspan="9" class="text-center" style="font-family:inherit; color:#64748b;">কোনো সদস্য পাওয়া যায়নি।</td></tr>`;
+                    return;
+                }
+
+                sel.innerHTML = db.members.map(m => {
+                    const c = db.centers.find(x => x.id === m.centerId);
+                    return `<option value="${m.id}">#${c ? c.serial : ''}-${m.memberNo} ${esc(m.name)} (${m.status === 'ACTIVE' ? 'সক্রিয়' : 'বাতিল'})</option>`;
+                }).join('');
+                if (prev && db.members.some(m => m.id === prev)) sel.value = prev;
+
+                const memberId = sel.value;
+                const member = db.members.find(m => m.id === memberId);
+                if (!member) return;
+
+                const memTxs = db.transactions.filter(t => t.memberId === memberId);
+                let runSav = 0, runLoanDue = 0;
+                let totSavIn = 0, totSavOut = 0, totLnDisb = 0, totLnPrin = 0, totLnInt = 0;
+
+                const tbody = document.getElementById('sub-ledger-tbody');
+                if (memTxs.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="9" class="text-center" style="font-family:inherit; color:#64748b;">এই সদস্যের কোনো লেনদেন নেই।</td></tr>`;
+                } else {
+                    tbody.innerHTML = memTxs.map(t => {
+                        const sIn = Number(t.savIn) || 0;
+                        const sOut = Number(t.savOut) || 0;
+                        const lOut = Number(t.loanOut) || 0;
+                        const split = getLoanCollectSplit(t);
+                        const lPrin = split.principal;
+                        const lInt = split.interest;
+
+                        totSavIn += sIn;
+                        totSavOut += sOut;
+                        totLnDisb += lOut;
+                        totLnPrin += lPrin;
+                        totLnInt += lInt;
+
+                        runSav += (sIn - sOut);
+                        if (t.category === 'LOAN_DISBURSE' && t.loanId) {
+                            const ln = db.loans.find(l => l.id === t.loanId);
+                            runLoanDue += ln ? (Number(ln.totalPayable) || lOut) : lOut;
+                        }
+                        if (t.category === 'LOAN_COLLECT') {
+                            runLoanDue = Math.max(0, runLoanDue - (lPrin + lInt));
+                        }
+
+                        return `<tr>
+                            <td>${esc(t.date)}</td>
+                            <td style="font-family:inherit;">${esc(t.description)}</td>
+                            <td class="text-right" style="color:#16a34a;">${sIn ? numFmt(sIn) : '-'}</td>
+                            <td class="text-right" style="color:#dc2626;">${sOut ? numFmt(sOut) : '-'}</td>
+                            <td class="text-right" style="color:#1d4ed8; font-weight:700;">${numFmt(runSav)}</td>
+                            <td class="text-right">${lOut ? numFmt(lOut) : '-'}</td>
+                            <td class="text-right" style="color:#16a34a;">${lPrin ? numFmt(lPrin) : '-'}</td>
+                            <td class="text-right" style="color:#0f766e;">${lInt ? numFmt(lInt) : '-'}</td>
+                            <td class="text-right" style="color:#dc2626; font-weight:700;">${numFmt(runLoanDue)}</td>
+                        </tr>`;
+                    }).join('');
+                }
+
+                document.getElementById('sub-ledger-summary').innerHTML = `
+                    <div class="stat-box" style="padding:10px;"><div class="stat-label">সদস্যের নাম ও অবস্থা</div><div style="font-weight:700; font-size:14px; margin-top:4px;">${esc(member.name)} (${member.status === 'ACTIVE' ? 'সক্রিয়' : 'বাতিল'})</div></div>
+                    <div class="stat-box" style="padding:10px;"><div class="stat-label">বর্তমান সঞ্চয় স্থিতি</div><div class="stat-val mono" style="font-size:18px; color:#1d4ed8;">${money(member.savingsBalance)}</div></div>
+                    <div class="stat-box" style="padding:10px;"><div class="stat-label">মোট ঋণ আসল ও সুদ আদায়</div><div class="stat-val mono" style="font-size:16px; color:#16a34a;">${money(totLnPrin)} + ${money(totLnInt)}</div></div>
+                    <div class="stat-box" style="padding:10px;"><div class="stat-label">বর্তমান ঋণ বকেয়া</div><div class="stat-val mono" style="font-size:18px; color:#dc2626;">${money(runLoanDue)}</div></div>
+                `;
+
+                document.getElementById('sub-tot-savin').textContent = numFmt(totSavIn);
+                document.getElementById('sub-tot-savout').textContent = numFmt(totSavOut);
+                document.getElementById('sub-tot-savbal').textContent = numFmt(runSav);
+                document.getElementById('sub-tot-lndisb').textContent = numFmt(totLnDisb);
+                document.getElementById('sub-tot-lnprin').textContent = numFmt(totLnPrin);
+                document.getElementById('sub-tot-lnint').textContent = numFmt(totLnInt);
+                document.getElementById('sub-tot-lndue').textContent = numFmt(runLoanDue);
+            }
+
+            function renderLedger() {
+                const ledDateInp = document.getElementById('ledger-date-filter');
+                if (!ledDateInp.value && ledgerDateFilter) ledDateInp.value = ledgerDateFilter;
+
+                const heads = [
+                    'SAVINGS_DEPOSIT', 'SAVINGS_WITHDRAW', 'LOAN_DISBURSE', 'LOAN_PRINCIPAL', 'LOAN_INTEREST',
+                    'ADMISSION_FEE', 'PASSBOOK_FEE', 'LOAN_INSURANCE', 'OTHER_INCOME',
+                    'EXPENSE_RENT', 'EXPENSE_SALARY', 'EXPENSE_STATIONERY', 'EXPENSE_OTHER'
+                ];
+                const sums = {};
+                heads.forEach(h => sums[h] = 0);
+
+                let allInc = 0, allExp = 0;
+                let dateInc = 0, dateExp = 0;
+                const allRows = [];
+
+                for (const t of db.transactions) {
+                    const sIn = Number(t.savIn) || 0;
+                    const sOut = Number(t.savOut) || 0;
+                    const lOut = Number(t.loanOut) || 0;
+                    const split = getLoanCollectSplit(t);
+                    const inc = Number(t.income) || 0;
+                    const exp = Number(t.expense) || 0;
+
+                    const entries = [];
+                    if (sIn > 0) entries.push({ head: 'SAVINGS_DEPOSIT', desc: t.description, inc: sIn, exp: 0 });
+                    if (sOut > 0) entries.push({ head: 'SAVINGS_WITHDRAW', desc: t.description, inc: 0, exp: sOut });
+                    if (lOut > 0) entries.push({ head: 'LOAN_DISBURSE', desc: t.description, inc: 0, exp: lOut });
+                    if (split.principal > 0) entries.push({ head: 'LOAN_PRINCIPAL', desc: t.description + ' (আসল)', inc: split.principal, exp: 0 });
+                    if (split.interest > 0) entries.push({ head: 'LOAN_INTEREST', desc: t.description + ' (সুদ)', inc: split.interest, exp: 0 });
+                    if (inc > 0) {
+                        const h = t.ledgerHead || 'OTHER_INCOME';
+                        entries.push({ head: h, desc: t.description, inc: inc, exp: 0 });
+                    }
+                    if (exp > 0) {
+                        const h = t.ledgerHead || 'EXPENSE_OTHER';
+                        entries.push({ head: h, desc: t.description, inc: 0, exp: exp });
+                    }
+
+                    for (const en of entries) {
+                        sums[en.head] = (sums[en.head] || 0) + (en.inc || en.exp);
+                        allInc += en.inc;
+                        allExp += en.exp;
+                        if (ledgerDateFilter && t.date === ledgerDateFilter) {
+                            dateInc += en.inc;
+                            dateExp += en.exp;
+                        }
+                        allRows.push({ date: t.date, head: en.head, desc: en.desc, inc: en.inc, exp: en.exp });
+                    }
+                }
+
+                const outHeads = new Set(['SAVINGS_WITHDRAW', 'LOAN_DISBURSE', 'EXPENSE_RENT', 'EXPENSE_SALARY', 'EXPENSE_STATIONERY', 'EXPENSE_OTHER']);
+                document.getElementById('ledger-cards-grid').innerHTML = heads.map(h => {
+                    const isOut = outHeads.has(h);
+                    return `<div class="stat-box" style="padding:10px;">
+                        <div class="stat-label">${esc(getLedgerHeadTitle(h))}</div>
+                        <div class="stat-val mono" style="font-size:16px; color:${isOut ? '#dc2626' : '#16a34a'};">${money(sums[h] || 0)}</div>
+                    </div>`;
+                }).join('');
+
+                document.getElementById('led-date-inc').textContent = money(ledgerDateFilter ? dateInc : allInc);
+                document.getElementById('led-date-exp').textContent = money(ledgerDateFilter ? dateExp : allExp);
+                document.getElementById('led-date-net').textContent = money(ledgerDateFilter ? (dateInc - dateExp) : (allInc - allExp));
+                document.getElementById('led-all-net').textContent = money(allInc - allExp);
+
+                const flt = document.getElementById('ledger-filter').value;
+                const filtered = allRows.filter(r => {
+                    if (flt !== 'ALL' && r.head !== flt) return false;
+                    if (ledgerDateFilter && r.date !== ledgerDateFilter) return false;
+                    return true;
+                });
+
+                let runBal = 0, totInc = 0, totExp = 0;
+                const tbody = document.getElementById('ledger-tbody');
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="text-center" style="font-family:inherit; color:#64748b;">কোনো খাতভিত্তিক এন্ট্রি নেই।</td></tr>`;
+                } else {
+                    tbody.innerHTML = filtered.map(r => {
+                        totInc += r.inc;
+                        totExp += r.exp;
+                        runBal += (r.inc - r.exp);
+                        return `<tr>
+                            <td>${esc(r.date)}</td>
+                            <td style="font-family:inherit; font-weight:600;">${esc(getLedgerHeadTitle(r.head))}</td>
+                            <td style="font-family:inherit;">${esc(r.desc)}</td>
+                            <td class="text-right" style="color:#16a34a;">${r.inc ? money(r.inc) : '-'}</td>
+                            <td class="text-right" style="color:#dc2626;">${r.exp ? money(r.exp) : '-'}</td>
+                            <td class="text-right" style="font-weight:700;">${money(runBal)}</td>
+                        </tr>`;
+                    }).join('');
+                }
+                document.getElementById('led-tot-inc').textContent = money(totInc);
+                document.getElementById('led-tot-exp').textContent = money(totExp);
+                document.getElementById('led-tot-bal').textContent = money(totInc - totExp);
+            }
+
+            function renderRegisters() {
+                const out = document.getElementById('register-output');
+                if (activeReg === 'member') {
+                    out.innerHTML = `<table>
+                        <thead><tr><th>কেন্দ্র</th><th>সদস্য নং</th><th>নাম</th><th>NID</th><th>মোবাইল</th><th>অবস্থা</th></tr></thead>
+                        <tbody>${db.members.length === 0 ? `<tr><td colspan="6" class="text-center">কোনো সদস্য নেই</td></tr>` : db.members.map(m => {
+                            const c = db.centers.find(x => x.id === m.centerId);
+                            return `<tr>
+                                <td>#${c ? c.serial : '-'} ${c ? esc(c.name) : ''}</td>
+                                <td class="mono">#${m.memberNo}</td>
+                                <td>${esc(m.name)}</td>
+                                <td class="mono">${esc(m.nid)}</td>
+                                <td class="mono">${esc(m.phone)}</td>
+                                <td><span class="badge ${m.status === 'ACTIVE' ? 'badge-active' : 'badge-cancelled'}">${m.status === 'ACTIVE' ? 'সক্রিয়' : 'বাতিল'}</span></td>
+                            </tr>`;
+                        }).join('')}</tbody>
+                    </table>`;
+                } else if (activeReg === 'savings') {
+                    const list = db.transactions.filter(t => t.category === 'SAVINGS_DEPOSIT' || t.category === 'SAVINGS_WITHDRAW');
+                    out.innerHTML = `<table>
+                        <thead><tr><th>তারিখ</th><th>বিবরণ</th><th class="text-right">সঞ্চয় আদায়</th><th class="text-right">সঞ্চয় উত্তোলন</th></tr></thead>
+                        <tbody>${list.length === 0 ? `<tr><td colspan="4" class="text-center">কোনো সঞ্চয় লেনদেন নেই</td></tr>` : list.map(t => `<tr>
+                            <td class="mono">${esc(t.date)}</td>
+                            <td>${esc(t.description)}</td>
+                            <td class="text-right mono" style="color:#16a34a;">${t.savIn ? money(t.savIn) : '-'}</td>
+                            <td class="text-right mono" style="color:#dc2626;">${t.savOut ? money(t.savOut) : '-'}</td>
+                        </tr>`).join('')}</tbody>
+                    </table>`;
+                } else if (activeReg === 'loan-disb') {
+                    out.innerHTML = `<table>
+                        <thead><tr><th>তারিখ</th><th>সদস্য</th><th>ঋণের খাত / প্রকল্প</th><th class="text-right">মূল ঋণ</th><th class="text-right">মোট পরিশোধযোগ্য</th><th class="text-right">বকেয়া</th><th>অবস্থা</th></tr></thead>
+                        <tbody>${db.loans.length === 0 ? `<tr><td colspan="7" class="text-center">কোনো ঋণ বিতরণ নেই</td></tr>` : db.loans.map(l => {
+                            const m = db.members.find(x => x.id === l.memberId);
+                            return `<tr>
+                                <td class="mono">${esc(l.disbursedDate)}</td>
+                                <td>${m ? esc(m.name) : ''}</td>
+                                <td>${esc(l.sector)}</td>
+                                <td class="text-right mono">${money(l.principal)}</td>
+                                <td class="text-right mono">${money(l.totalPayable)}</td>
+                                <td class="text-right mono">${money(l.remainingBalance)}</td>
+                                <td>${l.status === 'PAID' ? 'পরিশোধিত' : 'চলমান'}</td>
+                            </tr>`;
+                        }).join('')}</tbody>
+                    </table>`;
+                } else if (activeReg === 'loan-col') {
+                    const list = db.transactions.filter(t => t.category === 'LOAN_COLLECT');
+                    out.innerHTML = `<table>
+                        <thead><tr><th>তারিখ</th><th>বিবরণ</th><th class="text-right">ঋণ আসল আদায়</th><th class="text-right">ঋণ সুদ আদায়</th><th class="text-right">মোট কিস্তি</th></tr></thead>
+                        <tbody>${list.length === 0 ? `<tr><td colspan="5" class="text-center">কোনো ঋণ আদায় নেই</td></tr>` : list.map(t => {
+                            const sp = getLoanCollectSplit(t);
+                            return `<tr>
+                                <td class="mono">${esc(t.date)}</td>
+                                <td>${esc(t.description)}</td>
+                                <td class="text-right mono" style="color:#16a34a;">${money(sp.principal)}</td>
+                                <td class="text-right mono" style="color:#0f766e;">${money(sp.interest)}</td>
+                                <td class="text-right mono" style="font-weight:700;">${money(t.loanIn)}</td>
+                            </tr>`;
+                        }).join('')}</tbody>
+                    </table>`;
+                }
+            }
+
+            function renderUndoBin() {
+                document.getElementById('undo-count-badge').textContent = db.deletedItems.length + ' টি আইটেম';
+                const tbody = document.getElementById('undo-bin-tbody');
+                const labels = { CENTER: 'কেন্দ্র', MEMBER: 'সদস্য', LOAN: 'ঋণ', TX: 'ক্যাশবুক এন্ট্রি' };
+                tbody.innerHTML = db.deletedItems.length === 0
+                    ? `<tr><td colspan="4" class="text-center" style="color:#64748b;">ডিলেটকৃত কোনো আইটেম নেই।</td></tr>`
+                    : db.deletedItems.map(item => {
+                        const tDate = item.entryDate || db.activeDate;
+                        const locked = isDayClosed(tDate);
+                        return `<tr>
+                            <td class="mono" style="font-size:12px;">${esc(item.deletedAt)}<br><span style="color:#0f766e;">তারিখ: ${esc(tDate)}</span></td>
+                            <td><span class="badge badge-info">${esc(labels[item.type] || item.type)}</span></td>
+                            <td>${esc(item.label)}</td>
+                            <td class="text-center no-print"><button type="button" class="btn btn-primary btn-sm" ${locked ? 'disabled title="দিন/মাস ক্লোজ লক"' : ''} onclick="undoItem('${item.binId}')">Undo করুন</button></td>
+                        </tr>`;
+                    }).join('');
+            }
+
+            function renderSettings() {
+                document.getElementById('set-name').value = db.settings.somitiName;
+                document.getElementById('set-max-mem').value = db.settings.maxMembersPerCenter;
+                document.getElementById('set-adm-fee').value = db.settings.admissionFee;
+                document.getElementById('set-pb-fee').value = db.settings.passbookFee;
+                document.getElementById('set-loan-months').value = db.settings.loanMonths;
+                document.getElementById('set-payable-100').value = db.settings.payablePer100;
+                document.getElementById('set-ins-pct').value = db.settings.insurancePct;
+                document.getElementById('set-gsheet-url').value = db.settings.gsheetUrl || '';
+            }
+
+            function renderAll() {
+                renderHeader();
+                renderDashboard();
+                renderMis();
+                renderSavingsLoan();
+                renderCollectionSchedule();
+                renderMemberSubsidiaryLedger();
+                renderCashbook();
+                renderLedger();
+                renderRegisters();
+                renderUndoBin();
+                renderSettings();
+            }
+
+            updateAuthView();
+        })();
+    </script>
+</body>
+</html>
+```
